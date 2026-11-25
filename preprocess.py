@@ -33,13 +33,15 @@ def process_doc(df, batch_size = 128):
         words = [token for token in doc if token.is_alpha]
         lemmas = [token.lemma_.lower() for token in words]
         filtered_lemmas = [ token.lemma_.lower() for token in words if not token.is_stop]
+        filtered_pos = [ token.pos_ for token in words if not token.is_stop]
         dic = {
         "Id": id,
         "tokens": tokens,
         "word_count": len(words),
         "lemmas": lemmas,
         "filtered_tokens": filtered_lemmas,
-        'filtered_sentence': " ".join(filtered_lemmas),
+        "filtered_pos": filtered_pos,
+        "filtered_sentence": " ".join(filtered_lemmas),
         "filtered_word_count": len(filtered_lemmas),
         "removed_stopword_count": (len(words) - len(filtered_lemmas))
         }
@@ -78,9 +80,9 @@ def train_process(df, file_name):
     df.to_csv(data_dir+f'{file_name}_after_preprocess.csv')
     with open(data_dir+'features/tfidf/'+fr'{file_name}_tfidf_df.pickle', 'wb') as f:
         pickle.dump(train_tfidf_df, f, pickle.HIGHEST_PROTOCOL)
-    emb_df =  embedding_trans(df, model, file_name)
-    with open(data_dir+'features/embedding/'+fr'{file_name}_embedding.pickle', 'wb') as f:
-        pickle.dump(emb_df, f, pickle.HIGHEST_PROTOCOL)
+    #emb_df =  embedding_trans(df, model, file_name)
+    #with open(data_dir+'features/embedding/'+fr'{file_name}_embedding.pickle', 'wb') as f:
+    #    pickle.dump(emb_df, f, pickle.HIGHEST_PROTOCOL)
     return None
 
 def test_process(df, file_name):
@@ -90,9 +92,9 @@ def test_process(df, file_name):
     df.to_csv(data_dir+f'{file_name}_after_preprocess.csv')
     with open(data_dir+'features/tfidf/'+fr'{file_name}_tfidf_df.pickle', 'wb') as f:
         pickle.dump(train_tfidf_df, f, pickle.HIGHEST_PROTOCOL)
-    emb_df =  embedding_trans(df, model, file_name)
-    with open(data_dir+'features/embedding/'+fr'{file_name}_embedding.pickle', 'wb') as f:
-        pickle.dump(emb_df, f, pickle.HIGHEST_PROTOCOL)
+    #emb_df =  embedding_trans(df, model, file_name)
+    #with open(data_dir+'features/embedding/'+fr'{file_name}_embedding.pickle', 'wb') as f:
+    #    pickle.dump(emb_df, f, pickle.HIGHEST_PROTOCOL)
     return None
 
 def main():
@@ -100,15 +102,14 @@ def main():
     test_path = './data/iSarcasmEval-main/test/'
     train_files = os.listdir(train_path)
     test_files = os.listdir(test_path)
-    """
     for file in train_files:
         if 'En' in file:
             df = pd.read_csv(train_path+file, index_col = 0)
             train_process(df, file)
-    """
     for file in test_files:
-        if 'C_En' in file:
+        if 'En' in file:
             df = pd.read_csv(test_path+file)
+            df = df.rename(columns={"text": "tweet"})
             df = df.rename(columns={"text_0": "tweet"})
             test_process(df, file)
     return None
