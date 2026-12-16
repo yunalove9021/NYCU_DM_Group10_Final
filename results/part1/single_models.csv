@@ -1,0 +1,10 @@
+system,precision,recall,f1,f2,error_rate,pr_auc,f1_std,pr_auc_from
+Always not sarcastic,0.0,0.0,0.0,0.0,0.2501,0.2501,0.0,yes/no
+Always sarcastic,0.2501,1.0,0.4001,0.6251,0.7499,0.2501,0.0008,yes/no
+"Contains ""?""",0.3281,0.1441,0.1999,0.1622,0.2867,0.2627,0.0436,yes/no
+"Contains ""?"" or an emoji",0.2995,0.3484,0.3219,0.3372,0.3666,0.2678,0.0269,yes/no
+BERT-base,0.3906,0.4615,0.4224,0.4448,0.3153,0.4342,0.022,probability
+BERTweet,0.5393,0.526,0.5287,0.5261,0.2336,0.5761,0.0171,probability
+Irony RoBERTa,0.5312,0.5029,0.5132,0.5062,0.2377,0.5599,0.0343,probability
+Sentiment RoBERTa,0.5115,0.5444,0.5255,0.5362,0.2449,0.567,0.0362,probability
+Gemini 3.5 Flash-Lite alone,0.5817,0.699,0.635,0.6719,0.201,0.4827,0.0309,yes/no

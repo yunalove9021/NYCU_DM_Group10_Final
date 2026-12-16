@@ -1,0 +1,2 @@
+bert_ms_per_tweet,llm_ms_per_call,llm_times_slower,logged_calls,tokens_fixed,tokens_per_character,mean_tokens_logged,mean_tokens_estimated_train
+3.612,1191.5685,329.8916,1984,200.2817,0.2497,224.1517,226.3626

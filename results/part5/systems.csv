@@ -1,0 +1,4 @@
+system,share_to_llm,precision,recall,f1,f2,error_rate
+BERT alone,0.0,0.5393,0.526,0.5287,0.5261,0.2336
+LLM alone,1.0,0.5817,0.699,0.635,0.6719,0.201
+BERT + LLM 0.05-0.95,0.4399,0.6173,0.6309,0.6223,0.627,0.1918

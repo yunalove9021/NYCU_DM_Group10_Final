@@ -1,0 +1,4 @@
+gold,tweets,both_right,only_bert_wrong,only_llm_wrong,both_wrong
+sarcastic,867,356,250,100,161
+not sarcastic,2600,1907,257,294,142
+all,3467,2263,507,394,303

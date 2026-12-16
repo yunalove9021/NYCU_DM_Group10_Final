@@ -1,0 +1,9 @@
+﻿Id,tweet,sarcastic,bert_prob,llm,bert_llm,group,cause
+738,Politicians are so honest it melts my heart,1,0.01,1.0,0,only LLM right,neither
+723,I live for the great British weather!,1,0.038,1.0,0,only LLM right,neither
+1271,I don't mind getting up at 5am for work. As long as customers are not stressed I quite enjoy it.,0,0.015,1.0,0,only BERT + LLM right,neither
+1184,So looking forward to our training event today,0,0.021,1.0,0,only BERT + LLM right,neither
+802,That isn’t one of your shots is it mate!?,0,0.829,1.0,1,both wrong,obvious cue
+1130,Oh goodness we are a bit thin aren’t we 😳,0,0.981,1.0,1,both wrong,obvious cue
+61,good for her,0,0.513,1.0,1,both wrong,needs context
+1369,I think I am going to stop watching football in North London!,0,0.756,1.0,1,both wrong,needs context

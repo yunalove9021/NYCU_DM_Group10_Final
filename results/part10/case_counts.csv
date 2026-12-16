@@ -1,0 +1,5 @@
+group,not_sarcastic,sarcastic
+both right,892,135
+both wrong,184,16
+only BERT + LLM right,103,2
+only LLM right,21,47

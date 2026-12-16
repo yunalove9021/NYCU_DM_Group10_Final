@@ -1,0 +1,7 @@
+model,runs_on,measured_on,seconds_per_1000,median_seconds_per_call,input_tokens_per_1000,output_tokens_per_1000,usd_per_1000
+cardiffnlp/twitter-roberta-base,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467 tweets,3.79,,,,
+vinai/bertweet-base,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467 tweets,3.612,,,,
+cardiffnlp/twitter-roberta-base-irony,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467 tweets,3.819,,,,
+cardiffnlp/twitter-roberta-base-sentiment-latest,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467 tweets,3.882,,,,
+Gemini 3.5 Flash-Lite (train tweets),Google API,584 calls,1191.5685,1.02,97777.3973,127489.726,0.3481
+Gemini 3.5 Flash-Lite (test tweets),Google API,1400 calls,2777.9493,2.3155,90377.8571,133308.5714,0.3604

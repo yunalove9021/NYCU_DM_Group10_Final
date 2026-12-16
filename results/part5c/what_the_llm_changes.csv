@@ -1,0 +1,4 @@
+routing,sent,bert_errors_sent,errors_fixed,errors_added,net_fixed
+least sure (our band),1525.0,529.0,341.0,196.0,145.0
+random,1525.0,357.9785,223.6255,172.236,51.3895
+most sure,1525.0,186.0,106.0,149.0,-43.0
