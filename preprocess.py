@@ -10,6 +10,24 @@ nlp = spacy.load("en_core_web_sm")
 model = SentenceTransformer("dmis-lab/UltraBERT-Embed-150M", model_kwargs={"dtype": "float16"} )
 data_dir = './data/'
 
+import html, re
+
+KEEP = {"not","no","never","nor","nothing","nobody","none",
+        "so","very","really","too","just","totally","absolutely","such","quite",
+        "but","yet","always","well","sure","oh"}
+NEG = {"n't", "n’t"}
+
+def lem(t):
+    return "not" if t.lower_ in NEG else t.lemma_.lower()
+
+def normalize(s):
+    s = html.unescape(s)
+    s = re.sub(r"https?://\S+|www\.\S+", " ", s)
+    s = re.sub(r"@\w+", " ", s)
+    s = re.sub(r"#(\w+)", r"\1", s)
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return re.sub(r"\s+", " ", s).strip()
+
 def embedding_trans(df, model, file_name):
     texts = df["tweet"].astype(str).tolist()
     ids = list(df['Id'])
@@ -24,16 +42,16 @@ def process_doc(df, batch_size = 128):
     df = df.dropna(subset=['tweet'])
     Ids = range(0, len(df))
     df.insert(0, 'Id', Ids)
-    texts = df["tweet"].astype(str).tolist()
+    texts = df["tweet"].astype(str).map(normalize).tolist()
     docs = nlp.pipe(texts, batch_size = batch_size)
     zip_pd = zip(list(df['Id']),docs)
     data_list = []
     for id, doc in tqdm(zip_pd):
         tokens = [token.text for token in doc if not token.is_space]
-        words = [token for token in doc if token.is_alpha]
-        lemmas = [token.lemma_.lower() for token in words]
-        filtered_lemmas = [ token.lemma_.lower() for token in words if not token.is_stop]
-        filtered_pos = [ token.pos_ for token in words if not token.is_stop]
+        words = [token for token in doc if token.is_alpha or token.lower_ in NEG]
+        lemmas = [lem(token) for token in words]
+        filtered_lemmas = [lem(token) for token in words if not token.is_stop or lem(token) in KEEP]
+        filtered_pos = [token.pos_ for token in words if not token.is_stop or lem(token) in KEEP]
         dic = {
         "Id": id,
         "tokens": tokens,
@@ -75,14 +93,19 @@ def tfidf_test(df):
 
 def train_process(df, file_name):
     file_name = file_name.replace('.csv', '')
+    df = df.dropna(subset=['tweet'])
+    key = df['tweet'].str.strip()
+    conflict = df.groupby(key)['sarcastic'].transform('nunique') > 1
+    df = df[~conflict]
+    df = df[~df['tweet'].str.strip().duplicated()]
     df = process_doc(df, batch_size = 128)
     train_tfidf_df = tfidf_train(df)
     df.to_csv(data_dir+f'{file_name}_after_preprocess.csv')
     with open(data_dir+'features/tfidf/'+fr'{file_name}_tfidf_df.pickle', 'wb') as f:
         pickle.dump(train_tfidf_df, f, pickle.HIGHEST_PROTOCOL)
-    #emb_df =  embedding_trans(df, model, file_name)
-    #with open(data_dir+'features/embedding/'+fr'{file_name}_embedding.pickle', 'wb') as f:
-    #    pickle.dump(emb_df, f, pickle.HIGHEST_PROTOCOL)
+    emb_df =  embedding_trans(df, model, file_name)
+    with open(data_dir+'features/embedding/'+fr'{file_name}_embedding.pickle', 'wb') as f:
+        pickle.dump(emb_df, f, pickle.HIGHEST_PROTOCOL)
     return None
 
 def test_process(df, file_name):
