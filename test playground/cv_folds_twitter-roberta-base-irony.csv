@@ -1,0 +1,6 @@
+method,fold,f1,pr_auc
+Strong: cardiffnlp/twitter-roberta-base-irony,0,0.520618556701031,0.5652728125418429
+Strong: cardiffnlp/twitter-roberta-base-irony,1,0.506578947368421,0.5644956983515649
+Strong: cardiffnlp/twitter-roberta-base-irony,2,0.5664739884393064,0.6104426909720491
+Strong: cardiffnlp/twitter-roberta-base-irony,3,0.47384615384615386,0.5018295820123868
+Strong: cardiffnlp/twitter-roberta-base-irony,4,0.4984984984984985,0.5577027563586138

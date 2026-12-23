@@ -1,0 +1,6 @@
+method,fold,epochs,f1,pr_auc
+GCN: BiLSTM + dependency GCN + attention rho=0.5,0,15,0.375,0.3301921525546599
+GCN: BiLSTM + dependency GCN + attention rho=0.5,1,20,0.2339622641509434,0.32562397503062457
+GCN: BiLSTM + dependency GCN + attention rho=0.5,2,4,0.35648148148148145,0.29679641845042026
+GCN: BiLSTM + dependency GCN + attention rho=0.5,3,6,0.33766233766233766,0.3107720600977451
+GCN: BiLSTM + dependency GCN + attention rho=0.5,4,14,0.31976744186046513,0.3180816790726245

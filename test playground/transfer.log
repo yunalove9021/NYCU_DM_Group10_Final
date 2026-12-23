@@ -1,0 +1,100 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ylee7\.cache\huggingface\hub\models--cardiffnlp--twitter-roberta-base-irony. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ylee7\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 33505.09it/s]
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-irony', 'fold': 0, 'f1': 0.520618556701031, 'pr_auc': 0.5652728125418429}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 24810.33it/s]
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-irony', 'fold': 1, 'f1': 0.506578947368421, 'pr_auc': 0.5644956983515649}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 33494.44it/s]
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-irony', 'fold': 2, 'f1': 0.5664739884393064, 'pr_auc': 0.6104426909720491}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 23502.41it/s]
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-irony', 'fold': 3, 'f1': 0.47384615384615386, 'pr_auc': 0.5018295820123868}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 22323.12it/s]
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-irony', 'fold': 4, 'f1': 0.4984984984984985, 'pr_auc': 0.5577027563586138}
+         f1  pr_auc
+mean  0.513   0.560
+std   0.034   0.039
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ylee7\.cache\huggingface\hub\models--cardiffnlp--twitter-roberta-base-sentiment-latest. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\ylee7\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 33497.10it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |                                                                                       
+----------------------------+------------+---------------------------------------------------------------------------------------
+roberta.pooler.dense.weight | UNEXPECTED |                                                                                       
+roberta.pooler.dense.bias   | UNEXPECTED |                                                                                       
+classifier.out_proj.weight  | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.out_proj.bias    | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-sentiment-latest', 'fold': 0, 'f1': 0.5089974293059126, 'pr_auc': 0.5889422610041309}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 28713.43it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |                                                                                       
+----------------------------+------------+---------------------------------------------------------------------------------------
+roberta.pooler.dense.weight | UNEXPECTED |                                                                                       
+roberta.pooler.dense.bias   | UNEXPECTED |                                                                                       
+classifier.out_proj.weight  | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.out_proj.bias    | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-sentiment-latest', 'fold': 1, 'f1': 0.509090909090909, 'pr_auc': 0.5429416985125053}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 20036.01it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |                                                                                       
+----------------------------+------------+---------------------------------------------------------------------------------------
+roberta.pooler.dense.weight | UNEXPECTED |                                                                                       
+roberta.pooler.dense.bias   | UNEXPECTED |                                                                                       
+classifier.out_proj.weight  | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.out_proj.bias    | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-sentiment-latest', 'fold': 2, 'f1': 0.5714285714285714, 'pr_auc': 0.6322334073547226}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 33494.44it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |                                                                                       
+----------------------------+------------+---------------------------------------------------------------------------------------
+roberta.pooler.dense.weight | UNEXPECTED |                                                                                       
+roberta.pooler.dense.bias   | UNEXPECTED |                                                                                       
+classifier.out_proj.weight  | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.out_proj.bias    | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-sentiment-latest', 'fold': 3, 'f1': 0.4835820895522388, 'pr_auc': 0.5021965625752274}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 32925.41it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |                                                                                       
+----------------------------+------------+---------------------------------------------------------------------------------------
+roberta.pooler.dense.weight | UNEXPECTED |                                                                                       
+roberta.pooler.dense.bias   | UNEXPECTED |                                                                                       
+classifier.out_proj.weight  | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+classifier.out_proj.bias    | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{'method': 'Strong: cardiffnlp/twitter-roberta-base-sentiment-latest', 'fold': 4, 'f1': 0.5543478260869565, 'pr_auc': 0.5685023932733292}
+         f1  pr_auc
+mean  0.525   0.567
+std   0.036   0.049

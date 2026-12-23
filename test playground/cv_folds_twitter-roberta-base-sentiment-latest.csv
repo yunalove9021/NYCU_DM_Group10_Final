@@ -1,0 +1,6 @@
+method,fold,f1,pr_auc
+Strong: cardiffnlp/twitter-roberta-base-sentiment-latest,0,0.5089974293059126,0.5889422610041309
+Strong: cardiffnlp/twitter-roberta-base-sentiment-latest,1,0.509090909090909,0.5429416985125053
+Strong: cardiffnlp/twitter-roberta-base-sentiment-latest,2,0.5714285714285714,0.6322334073547226
+Strong: cardiffnlp/twitter-roberta-base-sentiment-latest,3,0.4835820895522388,0.5021965625752274
+Strong: cardiffnlp/twitter-roberta-base-sentiment-latest,4,0.5543478260869565,0.5685023932733292

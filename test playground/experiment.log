@@ -1,0 +1,23 @@
+train: 3467 tweets, 25.0% sarcastic
+Set A: TF-IDF (raw): best {'clf__C': 0.3}
+Set B: top-k chi2: best {'clf__C': 1, 'sel__k': 1000}
+Set C: TF-IDF + engineered: best {'clf__C': 0.3}
+Stack A: RoBERTa (raw): best {'clf__C': 0.0003}
+Stack B: RoBERTa + top-k chi2: best {'clf__C': 0.0003, 'sel__k': 1}
+Stack C: RoBERTa + engineered: best {'clf__C': 0.0003}
+Traceback (most recent call last):
+  File "D:\Data Mining\NYCU_DM_Group10_Final\experiment.py", line 348, in <module>
+    main()
+  File "D:\Data Mining\NYCU_DM_Group10_Final\experiment.py", line 286, in main
+    curve.rename_axis("threshold").round(3).to_csv(OUT / "threshold_curve.csv")
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\pandas\core\generic.py", line 3989, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\pandas\io\formats\format.py", line 1014, in to_csv
+    csv_formatter.save()
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\pandas\io\formats\csvs.py", line 251, in save
+    with get_handle(
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\pandas\io\common.py", line 873, in get_handle
+    handle = open(
+PermissionError: [Errno 13] Permission denied: 'results\\threshold_curve.csv'

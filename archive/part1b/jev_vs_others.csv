@@ -1,0 +1,13 @@
+data,system,against,f1_minus_jev,lo95,hi95,only_it_right,only_jev_right,error_p
+train,BERTweet alone,Jev alone,-0.0917,-0.1217,-0.0602,480,470,0.7703
+train,BERTweet alone,"Jev alone, tuned",-0.0861,-0.117,-0.055,401,467,0.0273
+train,Gemini 3.5 Flash-Lite alone,Jev alone,0.0145,-0.0114,0.0399,491,368,0.0
+train,Gemini 3.5 Flash-Lite alone,"Jev alone, tuned",0.0201,-0.0078,0.0467,423,376,0.1036
+train,BERT + LLM,Jev alone,0.0018,-0.0262,0.0279,498,343,0.0
+train,BERT + LLM,"Jev alone, tuned",0.0074,-0.0217,0.0345,416,337,0.0044
+test,BERTweet alone,Jev alone,-0.1105,-0.1595,-0.0621,184,189,0.836
+test,BERTweet alone,"Jev alone, tuned",-0.1838,-0.2365,-0.1362,121,220,0.0
+test,Gemini 3.5 Flash-Lite alone,Jev alone,0.008,-0.0288,0.0432,165,162,0.912
+test,Gemini 3.5 Flash-Lite alone,"Jev alone, tuned",-0.0654,-0.1068,-0.0245,116,207,0.0
+test,BERT + LLM,Jev alone,-0.0306,-0.0763,0.0116,184,144,0.0311
+test,BERT + LLM,"Jev alone, tuned",-0.104,-0.1526,-0.0574,119,173,0.0019

@@ -1,0 +1,7 @@
+model,threshold_fold0,threshold_fold1,threshold_fold2,threshold_fold3,threshold_fold4,threshold_mean,missed,false_alarm,missed_at_0.5,false_alarm_at_0.5
+BERTweet,0.225,0.27,0.217,0.271,0.214,0.24,0.379,0.226,0.474,0.153
+Sentiment RoBERTa,0.336,0.332,0.332,0.336,0.35,0.337,0.398,0.209,0.456,0.175
+Twitter-RoBERTa,0.181,0.159,0.225,0.164,0.029,0.152,0.412,0.242,0.536,0.127
+Irony RoBERTa,0.075,0.242,0.051,0.45,0.319,0.227,0.4,0.256,0.497,0.151
+DeBERTa-v3,0.139,0.158,0.09,0.136,0.042,0.113,0.398,0.279,0.552,0.139
+BERT-base,0.267,0.268,0.267,0.267,0.13,0.24,0.427,0.347,0.539,0.241

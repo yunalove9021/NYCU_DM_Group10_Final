@@ -1,0 +1,5 @@
+model,device,tweets,seconds,ms_per_tweet
+cardiffnlp/twitter-roberta-base,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467,13.141,3.79
+vinai/bertweet-base,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467,12.522,3.612
+cardiffnlp/twitter-roberta-base-irony,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467,13.24,3.819
+cardiffnlp/twitter-roberta-base-sentiment-latest,NVIDIA GeForce RTX 3050 Ti Laptop GPU,3467,13.46,3.882

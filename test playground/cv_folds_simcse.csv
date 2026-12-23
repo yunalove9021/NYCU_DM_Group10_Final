@@ -1,0 +1,6 @@
+method,fold,f1,pr_auc
+Embedding: sup-simcse-roberta-base + LR,0,0.40749414519906324,0.3728412989448493
+Embedding: sup-simcse-roberta-base + LR,1,0.42953020134228187,0.3726457491126197
+Embedding: sup-simcse-roberta-base + LR,2,0.40609137055837563,0.4066748504791068
+Embedding: sup-simcse-roberta-base + LR,3,0.4367816091954023,0.3436983652066705
+Embedding: sup-simcse-roberta-base + LR,4,0.44243792325056436,0.38210606777731604

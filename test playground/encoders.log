@@ -1,0 +1,345 @@
+=== bert-base-uncased
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   9%|¢p         | 18/199 [00:00<00:01, 159.92it/s]Loading weights:  25%|¢i¢i¢m       | 50/199 [00:00<00:00, 241.28it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 199/199 [00:00<00:00, 887.93it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: bert-base-uncased', 'fold': 0, 'f1': 0.4293785310734463, 'pr_auc': 0.41763898253763976}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   6%|¢m         | 12/199 [00:00<00:01, 94.81it/s]Loading weights:  12%|¢i¢j        | 24/199 [00:00<00:01, 97.39it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 199/199 [00:00<00:00, 713.38it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: bert-base-uncased', 'fold': 1, 'f1': 0.3858695652173913, 'pr_auc': 0.4087150425426509}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  14%|¢i¢l        | 28/199 [00:00<00:00, 262.31it/s]Loading weights:  29%|¢i¢i¢o       | 57/199 [00:00<00:00, 250.67it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 199/199 [00:00<00:00, 619.79it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: bert-base-uncased', 'fold': 2, 'f1': 0.44329896907216493, 'pr_auc': 0.47118723143539387}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   5%|¢m         | 10/199 [00:00<00:01, 99.48it/s]Loading weights:  13%|¢i¢k        | 26/199 [00:00<00:01, 132.26it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 199/199 [00:00<00:00, 739.64it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: bert-base-uncased', 'fold': 3, 'f1': 0.42025316455696204, 'pr_auc': 0.43879210870243057}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  21%|¢i¢i        | 41/199 [00:00<00:00, 376.72it/s]Loading weights:  45%|¢i¢i¢i¢i¢m     | 90/199 [00:00<00:00, 440.50it/s]Loading weights:  68%|¢i¢i¢i¢i¢i¢i¢o   | 135/199 [00:00<00:00, 384.40it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 199/199 [00:00<00:00, 527.65it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: bert-base-uncased', 'fold': 4, 'f1': 0.4329896907216495, 'pr_auc': 0.4344632928454229}
+         f1  pr_auc
+mean  0.422   0.434
+std   0.022   0.024
+=== vinai/bertweet-base
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[transformers] emoji is not installed, thus not converting emoticons or emojis into text. Install emoji: pip3 install emoji==0.6.0
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 197/197 [00:00<00:00, 13023.33it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/bertweet-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: vinai/bertweet-base', 'fold': 0, 'f1': 0.5364431486880467, 'pr_auc': 0.5877559143632584}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 197/197 [00:00<00:00, 9798.03it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/bertweet-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: vinai/bertweet-base', 'fold': 1, 'f1': 0.5094339622641509, 'pr_auc': 0.5867275009691131}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 197/197 [00:00<00:00, 10509.90it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/bertweet-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: vinai/bertweet-base', 'fold': 2, 'f1': 0.5128205128205128, 'pr_auc': 0.5857338027909849}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 197/197 [00:00<00:00, 15452.82it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/bertweet-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: vinai/bertweet-base', 'fold': 3, 'f1': 0.5495750708215298, 'pr_auc': 0.5565595998894781}
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 197/197 [00:00<00:00, 16421.45it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/bertweet-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: vinai/bertweet-base', 'fold': 4, 'f1': 0.5353535353535354, 'pr_auc': 0.5635647808512295}
+         f1  pr_auc
+mean  0.529   0.576
+std   0.017   0.015
+=== microsoft/deberta-v3-base
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 198/198 [00:00<00:00, 18020.44it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.weight                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Traceback (most recent call last):
+  File "D:\Data Mining\NYCU_DM_Group10_Final\roberta_baseline.py", line 82, in <module>
+    main()
+  File "D:\Data Mining\NYCU_DM_Group10_Final\roberta_baseline.py", line 71, in main
+    p = train_predict(tok, [x[i] for i in tr], y[tr], [x[i] for i in va], m)
+  File "D:\Data Mining\NYCU_DM_Group10_Final\roberta_baseline.py", line 38, in train_predict
+    loss = loss_fn(model(**enc([tr_x[i] for i in b])).logits, torch.tensor(tr_y[b], device=DEV))
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\nn\modules\loss.py", line 1400, in forward
+    return F.cross_entropy(
+  File "C:\Users\ylee7\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\nn\functional.py", line 3561, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+RuntimeError: expected scalar type Half but found Float
+=== xlnet/xlnet-base-cased
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/206 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 206/206 [00:00<00:00, 11101.46it/s]
+[transformers] [1mXLNetForSequenceClassification LOAD REPORT[0m from: xlnet/xlnet-base-cased
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_loss.bias                    | UNEXPECTED | 
+lm_loss.weight                  | UNEXPECTED | 
+logits_proj.bias                | MISSING    | 
+sequence_summary.summary.bias   | MISSING    | 
+logits_proj.weight              | MISSING    | 
+sequence_summary.summary.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: xlnet/xlnet-base-cased', 'fold': 0, 'f1': 0.38, 'pr_auc': 0.44582504782014276}
+Loading weights:   0%|          | 0/206 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 206/206 [00:00<00:00, 19324.27it/s]
+[transformers] [1mXLNetForSequenceClassification LOAD REPORT[0m from: xlnet/xlnet-base-cased
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_loss.bias                    | UNEXPECTED | 
+lm_loss.weight                  | UNEXPECTED | 
+logits_proj.bias                | MISSING    | 
+sequence_summary.summary.bias   | MISSING    | 
+logits_proj.weight              | MISSING    | 
+sequence_summary.summary.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: xlnet/xlnet-base-cased', 'fold': 1, 'f1': 0.48854961832061067, 'pr_auc': 0.4783107576161696}
+Loading weights:   0%|          | 0/206 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 206/206 [00:00<00:00, 18735.53it/s]
+[transformers] [1mXLNetForSequenceClassification LOAD REPORT[0m from: xlnet/xlnet-base-cased
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_loss.bias                    | UNEXPECTED | 
+lm_loss.weight                  | UNEXPECTED | 
+logits_proj.bias                | MISSING    | 
+sequence_summary.summary.bias   | MISSING    | 
+logits_proj.weight              | MISSING    | 
+sequence_summary.summary.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: xlnet/xlnet-base-cased', 'fold': 2, 'f1': 0.0, 'pr_auc': 0.269911973975149}
+Loading weights:   0%|          | 0/206 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 206/206 [00:00<00:00, 17166.89it/s]
+[transformers] [1mXLNetForSequenceClassification LOAD REPORT[0m from: xlnet/xlnet-base-cased
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_loss.bias                    | UNEXPECTED | 
+lm_loss.weight                  | UNEXPECTED | 
+logits_proj.bias                | MISSING    | 
+sequence_summary.summary.bias   | MISSING    | 
+logits_proj.weight              | MISSING    | 
+sequence_summary.summary.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: xlnet/xlnet-base-cased', 'fold': 3, 'f1': 0.4362934362934363, 'pr_auc': 0.39519077923203283}
+Loading weights:   0%|          | 0/206 [00:00<?, ?it/s]Loading weights: 100%|¢i¢i¢i¢i¢i¢i¢i¢i¢i¢i| 206/206 [00:00<00:00, 17343.66it/s]
+[transformers] [1mXLNetForSequenceClassification LOAD REPORT[0m from: xlnet/xlnet-base-cased
+Key                             | Status     | 
+--------------------------------+------------+-
+lm_loss.bias                    | UNEXPECTED | 
+lm_loss.weight                  | UNEXPECTED | 
+logits_proj.bias                | MISSING    | 
+sequence_summary.summary.bias   | MISSING    | 
+logits_proj.weight              | MISSING    | 
+sequence_summary.summary.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'method': 'Strong: xlnet/xlnet-base-cased', 'fold': 4, 'f1': 0.0962566844919786, 'pr_auc': 0.43819773470933776}
+         f1  pr_auc
+mean  0.280   0.405
+std   0.218   0.081

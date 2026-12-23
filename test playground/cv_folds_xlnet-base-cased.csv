@@ -1,0 +1,6 @@
+method,fold,f1,pr_auc
+Strong: xlnet/xlnet-base-cased,0,0.38,0.44582504782014276
+Strong: xlnet/xlnet-base-cased,1,0.48854961832061067,0.4783107576161696
+Strong: xlnet/xlnet-base-cased,2,0.0,0.269911973975149
+Strong: xlnet/xlnet-base-cased,3,0.4362934362934363,0.39519077923203283
+Strong: xlnet/xlnet-base-cased,4,0.0962566844919786,0.43819773470933776

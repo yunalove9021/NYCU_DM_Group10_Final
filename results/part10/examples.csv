@@ -1,9 +1,16 @@
 ﻿Id,tweet,sarcastic,bert_prob,llm,bert_llm,group,cause
 738,Politicians are so honest it melts my heart,1,0.01,1.0,0,only LLM right,neither
 723,I live for the great British weather!,1,0.038,1.0,0,only LLM right,neither
+1138,Weathers wonderful today! 🌂🌂🌂,1,0.018,1.0,0,only LLM right,needs context
 1271,I don't mind getting up at 5am for work. As long as customers are not stressed I quite enjoy it.,0,0.015,1.0,0,only BERT + LLM right,neither
 1184,So looking forward to our training event today,0,0.021,1.0,0,only BERT + LLM right,neither
+1199,I think our cat has separation anxiety.,0,0.038,1.0,0,only BERT + LLM right,neither
 802,That isn’t one of your shots is it mate!?,0,0.829,1.0,1,both wrong,obvious cue
 1130,Oh goodness we are a bit thin aren’t we 😳,0,0.981,1.0,1,both wrong,obvious cue
 61,good for her,0,0.513,1.0,1,both wrong,needs context
-1369,I think I am going to stop watching football in North London!,0,0.756,1.0,1,both wrong,needs context
+328,"""Does Salah want to score today, even my grand mother could have scored that open goal!""",1,0.439,0.0,0,both wrong,needs context
+1117,"Got the ball, never a pen.",0,0.265,1.0,1,both wrong,needs context
+1298,Change of tactic-go to bed early and get up early seems to have worked for Th'Ashes on day 3,0,0.942,1.0,1,both wrong,needs context
+478,"Steve Harmison could easily take on 98% of all Australians who wanted some, as long as it was in a car park, sripped to the waist in Northumberland.",0,0.255,1.0,1,both wrong,neither
+1281,Birds are not real and you cannot tell me otherwise.,1,0.497,0.0,0,both wrong,neither
+1317,I think pigs will fly before people start pulling their fingers out at work!,1,0.706,0.0,0,both wrong,neither

@@ -1,0 +1,291 @@
+===== 25% sarcastic =====
+Gemini alone, per 1,000 tweets at 25% sarcastic: 75 missed, 126 false alarms
+
+roberta, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-0.5, 1-1, 3.75-30
+  Gemini alone ahead:           1.75-2.75
+  Gemini significantly better:  2-2.25
+
+roberta, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-0.5, 1-1, 3.75-30
+  Gemini alone ahead:           1.75-2.75
+  Gemini significantly better:  2-2.25
+
+roberta, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.5, 3.25-30
+  Gemini alone ahead:           2.5-2.5
+  Gemini significantly better:  none
+
+roberta, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-0.5, 1-1
+  Gemini alone ahead:           1.5-30
+  Gemini significantly better:  2.25-7.75, 8.5-16
+
+roberta, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-0.5, 1-1
+  Gemini alone ahead:           1.75-30
+  Gemini significantly better:  2.25-7.5, 8.5-15
+
+roberta, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.5
+  Gemini alone ahead:           2.5-30
+  Gemini significantly better:  3-3
+
+bertweet-base, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1, 3.75-30
+  Gemini alone ahead:           1.5-1.75
+  Gemini significantly better:  none
+
+bertweet-base, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1, 3.5-30
+  Gemini alone ahead:           1.5-1.75
+  Gemini significantly better:  none
+
+bertweet-base, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.75, 3-30
+  Gemini alone ahead:           none
+  Gemini significantly better:  none
+
+bertweet-base, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1, 8.5-30
+  Gemini alone ahead:           1.75-5.5
+  Gemini significantly better:  2.75-3, 3.5-3.75
+
+bertweet-base, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1, 8.25-30
+  Gemini alone ahead:           1.75-5.5
+  Gemini significantly better:  2.75-3, 3.75-3.75
+
+bertweet-base, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.75, 6.75-30
+  Gemini alone ahead:           2.5-2.75, 4-4.75
+  Gemini significantly better:  none
+
+twitter-roberta-base-irony, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1, 3.75-30
+  Gemini alone ahead:           1.75-2.5
+  Gemini significantly better:  2.25-2.25
+
+twitter-roberta-base-irony, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1, 3.75-30
+  Gemini alone ahead:           2-2.5
+  Gemini significantly better:  2.25-2.25
+
+twitter-roberta-base-irony, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.75, 3.25-30
+  Gemini alone ahead:           2.5-2.75
+  Gemini significantly better:  none
+
+twitter-roberta-base-irony, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1
+  Gemini alone ahead:           1.5-30
+  Gemini significantly better:  4-4
+
+twitter-roberta-base-irony, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1
+  Gemini alone ahead:           1.75-30
+  Gemini significantly better:  none
+
+twitter-roberta-base-irony, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.5
+  Gemini alone ahead:           3.5-4, 9.25-30
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1.25, 4.25-30
+  Gemini alone ahead:           2-2.5
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1.25, 3.75-3.75, 4.25-30
+  Gemini alone ahead:           1.75-2.75
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-1.75, 3.5-30
+  Gemini alone ahead:           none
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1, 6.75-30
+  Gemini alone ahead:           2-4.25
+  Gemini significantly better:  2.5-2.75
+
+twitter-roberta-base-sentiment-latest, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1, 6.75-30
+  Gemini alone ahead:           2-4.25
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-2, 5.25-30
+  Gemini alone ahead:           none
+  Gemini significantly better:  none
+
+Speed limit, w = 5, per 1,000 tweets:
+ prevalence                                  base  w                  system  share  missed  false_alarms   cost  diff_vs_base  boot_lo95  boot_hi95
+       0.25                               roberta  5            Gemini alone   1.00   75.26        125.77 502.07           NaN        NaN        NaN
+       0.25                               roberta  5              base alone   0.00  102.94        181.73 696.44           NaN        NaN        NaN
+       0.25                               roberta  5  cascade at 2x capacity   0.34   81.60        148.85 556.86       -139.57    -174.46    -104.39
+       0.25                               roberta  5  cascade at 4x capacity   0.24   86.22        162.69 593.78       -102.66    -134.38     -72.08
+       0.25                               roberta  5 cascade at 10x capacity   0.08   98.90        177.69 672.21        -24.22     -41.24      -8.08
+       0.25                         bertweet-base  5            Gemini alone   1.00   75.26        125.77 502.07           NaN        NaN        NaN
+       0.25                         bertweet-base  5              base alone   0.00   94.87        169.33 643.66           NaN        NaN        NaN
+       0.25                         bertweet-base  5  cascade at 2x capacity   0.45   62.00        213.46 523.44       -120.22    -152.81     -89.07
+       0.25                         bertweet-base  5  cascade at 4x capacity   0.24   68.63        183.17 526.31       -117.35    -147.35     -87.94
+       0.25                         bertweet-base  5 cascade at 10x capacity   0.09   83.91        173.08 592.63        -51.04     -70.36     -33.15
+       0.25            twitter-roberta-base-irony  5            Gemini alone   1.00   75.26        125.77 502.07           NaN        NaN        NaN
+       0.25            twitter-roberta-base-irony  5              base alone   0.00  100.06        192.12 692.40           NaN        NaN        NaN
+       0.25            twitter-roberta-base-irony  5  cascade at 2x capacity   0.36   70.65        170.19 523.42       -168.98    -204.16    -132.07
+       0.25            twitter-roberta-base-irony  5  cascade at 4x capacity   0.25   81.32        171.64 578.21       -114.20    -144.48     -84.48
+       0.25            twitter-roberta-base-irony  5 cascade at 10x capacity   0.08   92.27        174.23 635.59        -56.81     -77.87     -36.34
+       0.25 twitter-roberta-base-sentiment-latest  5            Gemini alone   1.00   75.26        125.77 502.07           NaN        NaN        NaN
+       0.25 twitter-roberta-base-sentiment-latest  5              base alone   0.00   99.48        156.92 654.33           NaN        NaN        NaN
+       0.25 twitter-roberta-base-sentiment-latest  5  cascade at 2x capacity   0.40   57.67        202.50 490.85       -163.48    -200.40    -125.12
+       0.25 twitter-roberta-base-sentiment-latest  5  cascade at 4x capacity   0.25   65.74        193.27 521.99       -132.34    -162.63    -101.49
+       0.25 twitter-roberta-base-sentiment-latest  5 cascade at 10x capacity   0.10   86.22        171.92 603.01        -51.32     -70.07     -31.70
+
+===== 14% sarcastic =====
+Gemini alone, per 1,000 tweets at 14% sarcastic: 42 missed, 144 false alarms
+
+roberta, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1.25, 2-2.25, 7.75-30
+  Gemini alone ahead:           3.25-5.75
+  Gemini significantly better:  4-4.5
+
+roberta, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1.25, 2-2.5, 7.5-30
+  Gemini alone ahead:           3.25-5.75
+  Gemini significantly better:  4.25-4.5
+
+roberta, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.25, 7-30
+  Gemini alone ahead:           4.5-5.25
+  Gemini significantly better:  none
+
+roberta, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-1.25, 2-2.25
+  Gemini alone ahead:           3.25-30
+  Gemini significantly better:  4.25-15, 17-30
+
+roberta, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-1.25, 2-2.5
+  Gemini alone ahead:           3.25-30
+  Gemini significantly better:  4.5-15, 18-30
+
+roberta, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.25
+  Gemini alone ahead:           4.5-30
+  Gemini significantly better:  5.75-6.5
+
+bertweet-base, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-2.25, 7.25-30
+  Gemini alone ahead:           3-3.5
+  Gemini significantly better:  none
+
+bertweet-base, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-2.25, 7.25-30
+  Gemini alone ahead:           3-3.5
+  Gemini significantly better:  none
+
+bertweet-base, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.5, 6.25-30
+  Gemini alone ahead:           5-5
+  Gemini significantly better:  none
+
+bertweet-base, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-2.25, 17-30
+  Gemini alone ahead:           3.5-11
+  Gemini significantly better:  5.5-6.25, 7-8
+
+bertweet-base, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-2.25, 17-30
+  Gemini alone ahead:           3.5-11
+  Gemini significantly better:  5.5-6.25, 7.25-7.75
+
+bertweet-base, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.75, 15-30
+  Gemini alone ahead:           5-6, 6.5-7, 8-10
+  Gemini significantly better:  none
+
+twitter-roberta-base-irony, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-2.25, 7.5-30
+  Gemini alone ahead:           3.5-5.5
+  Gemini significantly better:  4.75-4.75
+
+twitter-roberta-base-irony, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-2.25, 7.25-30
+  Gemini alone ahead:           3.75-5.5
+  Gemini significantly better:  4.75-4.75
+
+twitter-roberta-base-irony, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.75, 6.75-30
+  Gemini alone ahead:           5.25-5.75
+  Gemini significantly better:  none
+
+twitter-roberta-base-irony, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-2.25
+  Gemini alone ahead:           3-30
+  Gemini significantly better:  8-8.25
+
+twitter-roberta-base-irony, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-2.25
+  Gemini alone ahead:           3.25-30
+  Gemini significantly better:  none
+
+twitter-roberta-base-irony, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.25
+  Gemini alone ahead:           6.25-9.75, 19-30
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 80% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-2.75, 7.75-7.75, 8.75-30
+  Gemini alone ahead:           3.75-5.5
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 80% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-3, 7.75-7.75, 8.75-30
+  Gemini alone ahead:           3.75-5.5
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 80% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-3.75, 7.25-7.25, 8-30
+  Gemini alone ahead:           none
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 50% sent to Gemini, Gemini call cost: free (0) (ranges of w)
+  cascade significantly better: 0.25-2.25, 14-30
+  Gemini alone ahead:           3-3, 4-9
+  Gemini significantly better:  5-5.5
+
+twitter-roberta-base-sentiment-latest, at most 50% sent to Gemini, Gemini call cost: API fee (0.003) (ranges of w)
+  cascade significantly better: 0.25-2.25, 14-30
+  Gemini alone ahead:           4.25-8.75
+  Gemini significantly better:  none
+
+twitter-roberta-base-sentiment-latest, at most 50% sent to Gemini, Gemini call cost: someone waits (0.04) (ranges of w)
+  cascade significantly better: 0.25-4, 12-30
+  Gemini alone ahead:           5-5.75
+  Gemini significantly better:  none
+
+Speed limit, w = 5, per 1,000 tweets:
+ prevalence                                  base  w                  system  share  missed  false_alarms   cost  diff_vs_base  boot_lo95  boot_hi95
+       0.14                               roberta  5            Gemini alone   1.00   42.14        144.22 354.94           NaN        NaN        NaN
+       0.14                               roberta  5              base alone   0.00   57.65        208.38 496.62           NaN        NaN        NaN
+       0.14                               roberta  5  cascade at 2x capacity   0.47   55.06        107.83 383.15       -113.47    -140.55     -85.90
+       0.14                               roberta  5  cascade at 4x capacity   0.24   48.60        171.34 414.36        -82.26    -102.07     -63.04
+       0.14                               roberta  5 cascade at 10x capacity   0.09   57.81        178.28 467.33        -29.29     -41.31     -17.79
+       0.14                         bertweet-base  5            Gemini alone   1.00   42.14        144.22 354.94           NaN        NaN        NaN
+       0.14                         bertweet-base  5              base alone   0.00   53.13        194.16 459.79           NaN        NaN        NaN
+       0.14                         bertweet-base  5  cascade at 2x capacity   0.43   51.67        114.12 372.48        -87.31    -114.62     -62.07
+       0.14                         bertweet-base  5  cascade at 4x capacity   0.22   50.06        155.46 405.75        -54.04     -73.54     -34.36
+       0.14                         bertweet-base  5 cascade at 10x capacity   0.08   54.74        152.49 426.19        -33.60     -44.88     -21.89
+       0.14            twitter-roberta-base-irony  5            Gemini alone   1.00   42.14        144.22 354.94           NaN        NaN        NaN
+       0.14            twitter-roberta-base-irony  5              base alone   0.00   56.03        220.29 500.45           NaN        NaN        NaN
+       0.14            twitter-roberta-base-irony  5  cascade at 2x capacity   0.47   46.83        136.61 370.75       -129.71    -155.26    -102.35
+       0.14            twitter-roberta-base-irony  5  cascade at 4x capacity   0.25   55.71        124.37 402.92        -97.54    -118.58     -75.44
+       0.14            twitter-roberta-base-irony  5 cascade at 10x capacity   0.09   53.93        198.46 468.13        -32.33     -45.26     -20.14
+       0.14 twitter-roberta-base-sentiment-latest  5            Gemini alone   1.00   42.14        144.22 354.94           NaN        NaN        NaN
+       0.14 twitter-roberta-base-sentiment-latest  5              base alone   0.00   55.71        179.94 458.48           NaN        NaN        NaN
+       0.14 twitter-roberta-base-sentiment-latest  5  cascade at 2x capacity   0.47   44.89        153.15 377.60        -80.89    -106.19     -54.52
+       0.14 twitter-roberta-base-sentiment-latest  5  cascade at 4x capacity   0.23   54.42        145.21 417.30        -41.19     -59.81     -21.67
+       0.14 twitter-roberta-base-sentiment-latest  5 cascade at 10x capacity   0.10   57.16        164.72 450.54         -7.95     -20.39       4.82

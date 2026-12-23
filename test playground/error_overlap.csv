@@ -1,0 +1,9 @@
+LR (Set C),GCN,RoBERTa,n
+False,False,False,1582
+True,False,False,423
+True,True,False,367
+True,True,True,334
+False,True,False,301
+False,False,True,207
+True,False,True,127
+False,True,True,126

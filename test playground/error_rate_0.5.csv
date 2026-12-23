@@ -1,0 +1,161 @@
+model,errors_of,bin_start,tweets,errors,error_rate,lo95,hi95
+BERTweet,base model,0.0,1570,164,0.104,0.09,0.121
+BERTweet,base model,0.05,453,82,0.181,0.148,0.219
+BERTweet,base model,0.1,166,44,0.265,0.204,0.337
+BERTweet,base model,0.15,104,22,0.212,0.144,0.3
+BERTweet,base model,0.2,66,18,0.273,0.18,0.39
+BERTweet,base model,0.25,60,20,0.333,0.227,0.459
+BERTweet,base model,0.3,45,13,0.289,0.177,0.434
+BERTweet,base model,0.35,45,12,0.267,0.16,0.41
+BERTweet,base model,0.4,50,15,0.3,0.191,0.438
+BERTweet,base model,0.45,53,21,0.396,0.276,0.531
+BERTweet,base model,0.5,35,20,0.571,0.409,0.72
+BERTweet,base model,0.55,38,26,0.684,0.525,0.809
+BERTweet,base model,0.6,43,25,0.581,0.433,0.716
+BERTweet,base model,0.65,34,20,0.588,0.422,0.736
+BERTweet,base model,0.7,37,24,0.649,0.488,0.782
+BERTweet,base model,0.75,40,20,0.5,0.352,0.648
+BERTweet,base model,0.8,51,37,0.725,0.591,0.829
+BERTweet,base model,0.85,81,47,0.58,0.472,0.682
+BERTweet,base model,0.9,124,63,0.508,0.421,0.594
+BERTweet,base model,0.95,372,117,0.315,0.269,0.363
+BERTweet,Gemini,0.0,1570,225,0.143,0.127,0.162
+BERTweet,Gemini,0.05,453,87,0.192,0.158,0.231
+BERTweet,Gemini,0.1,166,35,0.211,0.156,0.279
+BERTweet,Gemini,0.15,104,30,0.288,0.21,0.382
+BERTweet,Gemini,0.2,66,13,0.197,0.119,0.308
+BERTweet,Gemini,0.25,60,13,0.217,0.131,0.336
+BERTweet,Gemini,0.3,45,7,0.156,0.077,0.288
+BERTweet,Gemini,0.35,45,12,0.267,0.16,0.41
+BERTweet,Gemini,0.4,50,14,0.28,0.175,0.417
+BERTweet,Gemini,0.45,53,19,0.358,0.243,0.493
+BERTweet,Gemini,0.5,35,9,0.257,0.142,0.421
+BERTweet,Gemini,0.55,38,15,0.395,0.256,0.553
+BERTweet,Gemini,0.6,43,15,0.349,0.224,0.498
+BERTweet,Gemini,0.65,34,13,0.382,0.239,0.55
+BERTweet,Gemini,0.7,37,13,0.351,0.218,0.512
+BERTweet,Gemini,0.75,40,16,0.4,0.263,0.554
+BERTweet,Gemini,0.8,51,13,0.255,0.155,0.389
+BERTweet,Gemini,0.85,81,29,0.358,0.262,0.467
+BERTweet,Gemini,0.9,124,32,0.258,0.189,0.342
+BERTweet,Gemini,0.95,372,87,0.234,0.194,0.279
+Sentiment RoBERTa,base model,0.0,1791,218,0.122,0.107,0.138
+Sentiment RoBERTa,base model,0.05,230,47,0.204,0.157,0.261
+Sentiment RoBERTa,base model,0.1,108,17,0.157,0.101,0.238
+Sentiment RoBERTa,base model,0.15,100,24,0.24,0.167,0.332
+Sentiment RoBERTa,base model,0.2,58,12,0.207,0.123,0.328
+Sentiment RoBERTa,base model,0.25,67,18,0.269,0.177,0.385
+Sentiment RoBERTa,base model,0.3,59,11,0.186,0.107,0.304
+Sentiment RoBERTa,base model,0.35,40,21,0.525,0.375,0.671
+Sentiment RoBERTa,base model,0.4,45,15,0.333,0.214,0.479
+Sentiment RoBERTa,base model,0.45,43,12,0.279,0.167,0.427
+Sentiment RoBERTa,base model,0.5,31,24,0.774,0.602,0.886
+Sentiment RoBERTa,base model,0.55,48,29,0.604,0.463,0.73
+Sentiment RoBERTa,base model,0.6,40,28,0.7,0.546,0.819
+Sentiment RoBERTa,base model,0.65,25,13,0.52,0.335,0.7
+Sentiment RoBERTa,base model,0.7,38,32,0.842,0.696,0.926
+Sentiment RoBERTa,base model,0.75,37,26,0.703,0.542,0.825
+Sentiment RoBERTa,base model,0.8,46,26,0.565,0.422,0.698
+Sentiment RoBERTa,base model,0.85,64,35,0.547,0.426,0.663
+Sentiment RoBERTa,base model,0.9,122,70,0.574,0.485,0.658
+Sentiment RoBERTa,base model,0.95,475,171,0.36,0.318,0.404
+Sentiment RoBERTa,Gemini,0.0,1791,288,0.161,0.145,0.179
+Sentiment RoBERTa,Gemini,0.05,230,50,0.217,0.169,0.275
+Sentiment RoBERTa,Gemini,0.1,108,24,0.222,0.154,0.309
+Sentiment RoBERTa,Gemini,0.15,100,19,0.19,0.125,0.278
+Sentiment RoBERTa,Gemini,0.2,58,13,0.224,0.136,0.347
+Sentiment RoBERTa,Gemini,0.25,67,15,0.224,0.141,0.337
+Sentiment RoBERTa,Gemini,0.3,59,16,0.271,0.174,0.396
+Sentiment RoBERTa,Gemini,0.35,40,13,0.325,0.201,0.48
+Sentiment RoBERTa,Gemini,0.4,45,11,0.244,0.142,0.387
+Sentiment RoBERTa,Gemini,0.45,43,11,0.256,0.149,0.402
+Sentiment RoBERTa,Gemini,0.5,31,7,0.226,0.114,0.398
+Sentiment RoBERTa,Gemini,0.55,48,8,0.167,0.087,0.296
+Sentiment RoBERTa,Gemini,0.6,40,13,0.325,0.201,0.48
+Sentiment RoBERTa,Gemini,0.65,25,9,0.36,0.202,0.555
+Sentiment RoBERTa,Gemini,0.7,38,8,0.211,0.111,0.363
+Sentiment RoBERTa,Gemini,0.75,37,11,0.297,0.175,0.458
+Sentiment RoBERTa,Gemini,0.8,46,16,0.348,0.227,0.492
+Sentiment RoBERTa,Gemini,0.85,64,15,0.234,0.147,0.351
+Sentiment RoBERTa,Gemini,0.9,122,38,0.311,0.236,0.398
+Sentiment RoBERTa,Gemini,0.95,475,112,0.236,0.2,0.276
+Twitter-RoBERTa,base model,0.0,2117,310,0.146,0.132,0.162
+Twitter-RoBERTa,base model,0.05,191,34,0.178,0.13,0.238
+Twitter-RoBERTa,base model,0.1,112,28,0.25,0.179,0.338
+Twitter-RoBERTa,base model,0.15,82,21,0.256,0.174,0.36
+Twitter-RoBERTa,base model,0.2,54,17,0.315,0.207,0.447
+Twitter-RoBERTa,base model,0.25,35,9,0.257,0.142,0.421
+Twitter-RoBERTa,base model,0.3,40,12,0.3,0.181,0.454
+Twitter-RoBERTa,base model,0.35,30,11,0.367,0.219,0.545
+Twitter-RoBERTa,base model,0.4,37,12,0.324,0.196,0.485
+Twitter-RoBERTa,base model,0.45,38,11,0.289,0.17,0.448
+Twitter-RoBERTa,base model,0.5,24,13,0.542,0.351,0.721
+Twitter-RoBERTa,base model,0.55,20,12,0.6,0.387,0.781
+Twitter-RoBERTa,base model,0.6,39,23,0.59,0.434,0.729
+Twitter-RoBERTa,base model,0.65,26,15,0.577,0.389,0.745
+Twitter-RoBERTa,base model,0.7,30,16,0.533,0.361,0.698
+Twitter-RoBERTa,base model,0.75,41,20,0.488,0.343,0.635
+Twitter-RoBERTa,base model,0.8,50,31,0.62,0.482,0.741
+Twitter-RoBERTa,base model,0.85,48,25,0.521,0.383,0.655
+Twitter-RoBERTa,base model,0.9,91,51,0.56,0.458,0.658
+Twitter-RoBERTa,base model,0.95,362,123,0.34,0.293,0.39
+Twitter-RoBERTa,Gemini,0.0,2117,366,0.173,0.157,0.19
+Twitter-RoBERTa,Gemini,0.05,191,46,0.241,0.186,0.306
+Twitter-RoBERTa,Gemini,0.1,112,25,0.223,0.156,0.309
+Twitter-RoBERTa,Gemini,0.15,82,19,0.232,0.154,0.334
+Twitter-RoBERTa,Gemini,0.2,54,11,0.204,0.118,0.329
+Twitter-RoBERTa,Gemini,0.25,35,11,0.314,0.186,0.48
+Twitter-RoBERTa,Gemini,0.3,40,17,0.425,0.285,0.578
+Twitter-RoBERTa,Gemini,0.35,30,5,0.167,0.073,0.336
+Twitter-RoBERTa,Gemini,0.4,37,8,0.216,0.114,0.372
+Twitter-RoBERTa,Gemini,0.45,38,10,0.263,0.15,0.42
+Twitter-RoBERTa,Gemini,0.5,24,8,0.333,0.18,0.533
+Twitter-RoBERTa,Gemini,0.55,20,8,0.4,0.219,0.613
+Twitter-RoBERTa,Gemini,0.6,39,11,0.282,0.165,0.438
+Twitter-RoBERTa,Gemini,0.65,26,8,0.308,0.165,0.5
+Twitter-RoBERTa,Gemini,0.7,30,10,0.333,0.192,0.512
+Twitter-RoBERTa,Gemini,0.75,41,12,0.293,0.176,0.445
+Twitter-RoBERTa,Gemini,0.8,50,11,0.22,0.128,0.352
+Twitter-RoBERTa,Gemini,0.85,48,12,0.25,0.149,0.388
+Twitter-RoBERTa,Gemini,0.9,91,18,0.198,0.129,0.291
+Twitter-RoBERTa,Gemini,0.95,362,81,0.224,0.184,0.269
+Irony RoBERTa,base model,0.0,1982,255,0.129,0.115,0.144
+Irony RoBERTa,base model,0.05,196,50,0.255,0.199,0.32
+Irony RoBERTa,base model,0.1,98,28,0.286,0.206,0.382
+Irony RoBERTa,base model,0.15,77,23,0.299,0.208,0.408
+Irony RoBERTa,base model,0.2,67,12,0.179,0.106,0.287
+Irony RoBERTa,base model,0.25,44,11,0.25,0.146,0.394
+Irony RoBERTa,base model,0.3,49,20,0.408,0.282,0.548
+Irony RoBERTa,base model,0.35,38,10,0.263,0.15,0.42
+Irony RoBERTa,base model,0.4,51,9,0.176,0.096,0.303
+Irony RoBERTa,base model,0.45,36,13,0.361,0.225,0.524
+Irony RoBERTa,base model,0.5,27,19,0.704,0.515,0.841
+Irony RoBERTa,base model,0.55,28,18,0.643,0.458,0.793
+Irony RoBERTa,base model,0.6,42,29,0.69,0.54,0.809
+Irony RoBERTa,base model,0.65,40,23,0.575,0.422,0.715
+Irony RoBERTa,base model,0.7,35,17,0.486,0.33,0.644
+Irony RoBERTa,base model,0.75,54,33,0.611,0.478,0.73
+Irony RoBERTa,base model,0.8,57,40,0.702,0.573,0.805
+Irony RoBERTa,base model,0.85,62,33,0.532,0.41,0.651
+Irony RoBERTa,base model,0.9,98,47,0.48,0.383,0.577
+Irony RoBERTa,base model,0.95,386,134,0.347,0.301,0.396
+Irony RoBERTa,Gemini,0.0,1982,320,0.161,0.146,0.178
+Irony RoBERTa,Gemini,0.05,196,37,0.189,0.14,0.249
+Irony RoBERTa,Gemini,0.1,98,25,0.255,0.179,0.35
+Irony RoBERTa,Gemini,0.15,77,20,0.26,0.175,0.367
+Irony RoBERTa,Gemini,0.2,67,20,0.299,0.202,0.417
+Irony RoBERTa,Gemini,0.25,44,13,0.295,0.182,0.442
+Irony RoBERTa,Gemini,0.3,49,12,0.245,0.146,0.381
+Irony RoBERTa,Gemini,0.35,38,7,0.184,0.092,0.334
+Irony RoBERTa,Gemini,0.4,51,10,0.196,0.11,0.325
+Irony RoBERTa,Gemini,0.45,36,11,0.306,0.18,0.469
+Irony RoBERTa,Gemini,0.5,27,8,0.296,0.159,0.485
+Irony RoBERTa,Gemini,0.55,28,7,0.25,0.127,0.434
+Irony RoBERTa,Gemini,0.6,42,13,0.31,0.191,0.46
+Irony RoBERTa,Gemini,0.65,40,12,0.3,0.181,0.454
+Irony RoBERTa,Gemini,0.7,35,8,0.229,0.121,0.39
+Irony RoBERTa,Gemini,0.75,54,10,0.185,0.104,0.308
+Irony RoBERTa,Gemini,0.8,57,18,0.316,0.21,0.445
+Irony RoBERTa,Gemini,0.85,62,17,0.274,0.179,0.396
+Irony RoBERTa,Gemini,0.9,98,32,0.327,0.242,0.424
+Irony RoBERTa,Gemini,0.95,386,97,0.251,0.211,0.297

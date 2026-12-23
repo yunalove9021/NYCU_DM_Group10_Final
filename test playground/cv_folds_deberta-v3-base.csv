@@ -1,0 +1,6 @@
+method,fold,f1,pr_auc
+Strong: microsoft/deberta-v3-base,0,0.4807121661721068,0.5246688908812324
+Strong: microsoft/deberta-v3-base,1,0.3816793893129771,0.5305338283766162
+Strong: microsoft/deberta-v3-base,2,0.5400593471810089,0.5636552169034759
+Strong: microsoft/deberta-v3-base,3,0.45985401459854014,0.55967096780358
+Strong: microsoft/deberta-v3-base,4,0.5073891625615764,0.5789011112110901

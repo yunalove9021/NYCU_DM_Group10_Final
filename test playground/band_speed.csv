@@ -1,0 +1,121 @@
+prevalence,base,w,system,share,missed,false_alarms,cost,diff_vs_base,boot_lo95,boot_hi95
+0.25,roberta,1,Gemini alone,1.0,75.26,125.769,201.029,,,
+0.25,roberta,1,base alone,0.0,102.941,181.731,284.672,,,
+0.25,roberta,1,cascade at 2x capacity,0.478,112.168,70.962,183.13,-101.542,-116.26,-85.967
+0.25,roberta,1,cascade at 4x capacity,0.242,115.052,99.519,214.571,-70.101,-81.927,-58.565
+0.25,roberta,1,cascade at 10x capacity,0.096,108.131,140.769,248.901,-35.771,-44.135,-28.263
+0.25,roberta,5,Gemini alone,1.0,75.26,125.769,502.067,,,
+0.25,roberta,5,base alone,0.0,102.941,181.731,696.437,,,
+0.25,roberta,5,cascade at 2x capacity,0.345,81.603,148.846,556.862,-139.574,-174.465,-104.388
+0.25,roberta,5,cascade at 4x capacity,0.241,86.217,162.692,593.777,-102.66,-134.38,-72.084
+0.25,roberta,5,cascade at 10x capacity,0.081,98.904,177.692,672.214,-24.223,-41.236,-8.076
+0.25,roberta,10,Gemini alone,1.0,75.26,125.769,878.364,,,
+0.25,roberta,10,base alone,0.0,102.941,181.731,1211.143,,,
+0.25,roberta,10,cascade at 2x capacity,0.379,80.161,186.058,987.672,-223.47,-286.056,-160.89
+0.25,roberta,10,cascade at 4x capacity,0.238,79.008,190.673,980.754,-230.389,-288.645,-175.883
+0.25,roberta,10,cascade at 10x capacity,0.082,96.309,184.904,1147.995,-63.148,-98.615,-27.392
+0.25,bertweet-base,1,Gemini alone,1.0,75.26,125.769,201.029,,,
+0.25,bertweet-base,1,base alone,0.0,94.867,169.327,264.194,,,
+0.25,bertweet-base,1,cascade at 2x capacity,0.409,120.531,63.75,184.281,-79.914,-94.334,-65.773
+0.25,bertweet-base,1,cascade at 4x capacity,0.231,117.359,73.269,190.628,-73.566,-85.679,-62.597
+0.25,bertweet-base,1,cascade at 10x capacity,0.093,102.941,125.769,228.71,-35.484,-43.56,-27.696
+0.25,bertweet-base,5,Gemini alone,1.0,75.26,125.769,502.067,,,
+0.25,bertweet-base,5,base alone,0.0,94.867,169.327,643.664,,,
+0.25,bertweet-base,5,cascade at 2x capacity,0.448,61.995,213.462,523.438,-120.225,-152.811,-89.073
+0.25,bertweet-base,5,cascade at 4x capacity,0.245,68.627,183.173,526.31,-117.353,-147.351,-87.941
+0.25,bertweet-base,5,cascade at 10x capacity,0.093,83.91,173.077,592.627,-51.037,-70.356,-33.151
+0.25,bertweet-base,10,Gemini alone,1.0,75.26,125.769,878.364,,,
+0.25,bertweet-base,10,base alone,0.0,94.867,169.327,1118.001,,,
+0.25,bertweet-base,10,cascade at 2x capacity,0.485,55.94,221.827,781.227,-336.773,-405.112,-272.472
+0.25,bertweet-base,10,cascade at 4x capacity,0.245,68.627,183.173,869.448,-248.553,-308.241,-190.296
+0.25,bertweet-base,10,cascade at 10x capacity,0.093,83.91,173.077,1012.177,-105.823,-144.471,-70.636
+0.25,twitter-roberta-base-irony,1,Gemini alone,1.0,75.26,125.769,201.029,,,
+0.25,twitter-roberta-base-irony,1,base alone,0.0,100.058,192.115,292.173,,,
+0.25,twitter-roberta-base-irony,1,cascade at 2x capacity,0.412,116.782,66.923,183.705,-108.468,-122.61,-93.759
+0.25,twitter-roberta-base-irony,1,cascade at 4x capacity,0.248,109.862,107.019,216.881,-75.292,-87.406,-63.458
+0.25,twitter-roberta-base-irony,1,cascade at 10x capacity,0.092,105.825,156.923,262.748,-29.425,-37.214,-21.061
+0.25,twitter-roberta-base-irony,5,Gemini alone,1.0,75.26,125.769,502.067,,,
+0.25,twitter-roberta-base-irony,5,base alone,0.0,100.058,192.115,692.404,,,
+0.25,twitter-roberta-base-irony,5,cascade at 2x capacity,0.362,70.646,170.192,523.422,-168.982,-204.16,-132.074
+0.25,twitter-roberta-base-irony,5,cascade at 4x capacity,0.247,81.315,171.635,578.209,-114.195,-144.481,-84.485
+0.25,twitter-roberta-base-irony,5,cascade at 10x capacity,0.085,92.272,174.231,635.592,-56.812,-77.872,-36.338
+0.25,twitter-roberta-base-irony,10,Gemini alone,1.0,75.26,125.769,878.364,,,
+0.25,twitter-roberta-base-irony,10,base alone,0.0,100.058,192.115,1192.692,,,
+0.25,twitter-roberta-base-irony,10,cascade at 2x capacity,0.373,73.818,173.365,911.543,-281.149,-346.615,-214.828
+0.25,twitter-roberta-base-irony,10,cascade at 4x capacity,0.238,79.296,193.269,986.233,-206.459,-261.543,-149.912
+0.25,twitter-roberta-base-irony,10,cascade at 10x capacity,0.089,98.616,175.962,1162.121,-30.571,-61.426,-1.432
+0.25,twitter-roberta-base-sentiment-latest,1,Gemini alone,1.0,75.26,125.769,201.029,,,
+0.25,twitter-roberta-base-sentiment-latest,1,base alone,0.0,99.481,156.923,256.404,,,
+0.25,twitter-roberta-base-sentiment-latest,1,cascade at 2x capacity,0.381,125.144,54.231,179.375,-77.029,-90.297,-63.185
+0.25,twitter-roberta-base-sentiment-latest,1,cascade at 4x capacity,0.237,129.758,56.827,186.585,-69.819,-81.933,-57.706
+0.25,twitter-roberta-base-sentiment-latest,1,cascade at 10x capacity,0.089,111.88,111.923,223.803,-32.601,-40.389,-24.237
+0.25,twitter-roberta-base-sentiment-latest,5,Gemini alone,1.0,75.26,125.769,502.067,,,
+0.25,twitter-roberta-base-sentiment-latest,5,base alone,0.0,99.481,156.923,654.328,,,
+0.25,twitter-roberta-base-sentiment-latest,5,cascade at 2x capacity,0.399,57.67,202.5,490.851,-163.477,-200.402,-125.116
+0.25,twitter-roberta-base-sentiment-latest,5,cascade at 4x capacity,0.247,65.744,193.269,521.989,-132.339,-162.63,-101.486
+0.25,twitter-roberta-base-sentiment-latest,5,cascade at 10x capacity,0.095,86.217,171.923,603.007,-51.321,-70.072,-31.705
+0.25,twitter-roberta-base-sentiment-latest,10,Gemini alone,1.0,75.26,125.769,878.364,,,
+0.25,twitter-roberta-base-sentiment-latest,10,base alone,0.0,99.481,156.923,1151.733,,,
+0.25,twitter-roberta-base-sentiment-latest,10,cascade at 2x capacity,0.386,54.21,208.558,750.657,-401.076,-470.865,-328.115
+0.25,twitter-roberta-base-sentiment-latest,10,cascade at 4x capacity,0.247,65.744,193.269,850.709,-301.024,-362.162,-240.472
+0.25,twitter-roberta-base-sentiment-latest,10,cascade at 10x capacity,0.095,86.217,171.923,1034.091,-117.641,-155.135,-78.426
+0.14,roberta,1,Gemini alone,1.0,42.145,144.215,186.361,,,
+0.14,roberta,1,base alone,0.0,57.647,208.385,266.032,,,
+0.14,roberta,1,cascade at 2x capacity,0.391,61.038,106.177,167.215,-98.817,-113.172,-84.978
+0.14,roberta,1,cascade at 4x capacity,0.241,69.919,95.262,165.181,-100.851,-113.405,-89.135
+0.14,roberta,1,cascade at 10x capacity,0.093,63.783,154.138,217.922,-48.11,-56.517,-40.002
+0.14,roberta,5,Gemini alone,1.0,42.145,144.215,354.942,,,
+0.14,roberta,5,base alone,0.0,57.647,208.385,496.62,,,
+0.14,roberta,5,cascade at 2x capacity,0.469,55.063,107.831,383.148,-113.472,-140.549,-85.898
+0.14,roberta,5,cascade at 4x capacity,0.244,48.604,171.338,414.36,-82.26,-102.069,-63.043
+0.14,roberta,5,cascade at 10x capacity,0.088,57.809,178.285,467.327,-29.293,-41.307,-17.792
+0.14,roberta,10,Gemini alone,1.0,42.145,144.215,565.669,,,
+0.14,roberta,10,base alone,0.0,57.647,208.385,784.855,,,
+0.14,roberta,10,cascade at 2x capacity,0.346,45.698,170.677,627.655,-157.2,-196.347,-117.784
+0.14,roberta,10,cascade at 4x capacity,0.243,48.281,186.554,669.368,-115.487,-151.092,-81.005
+0.14,roberta,10,cascade at 10x capacity,0.081,55.386,203.754,757.618,-27.237,-46.285,-9.182
+0.14,bertweet-base,1,Gemini alone,1.0,42.145,144.215,186.361,,,
+0.14,bertweet-base,1,base alone,0.0,53.126,194.162,247.287,,,
+0.14,bertweet-base,1,cascade at 2x capacity,0.294,71.857,61.523,133.38,-113.907,-127.284,-100.223
+0.14,bertweet-base,1,cascade at 4x capacity,0.244,70.727,73.1,143.827,-103.461,-116.23,-90.976
+0.14,bertweet-base,1,cascade at 10x capacity,0.088,60.231,141.9,202.131,-45.157,-53.564,-36.895
+0.14,bertweet-base,5,Gemini alone,1.0,42.145,144.215,354.942,,,
+0.14,bertweet-base,5,base alone,0.0,53.126,194.162,459.79,,,
+0.14,bertweet-base,5,cascade at 2x capacity,0.429,51.672,114.115,372.478,-87.313,-114.62,-62.073
+0.14,bertweet-base,5,cascade at 4x capacity,0.22,50.058,155.462,405.75,-54.04,-73.535,-34.356
+0.14,bertweet-base,5,cascade at 10x capacity,0.079,54.74,152.485,426.187,-33.603,-44.879,-21.887
+0.14,bertweet-base,10,Gemini alone,1.0,42.145,144.215,565.669,,,
+0.14,bertweet-base,10,base alone,0.0,53.126,194.162,725.419,,,
+0.14,bertweet-base,10,cascade at 2x capacity,0.449,37.14,240.469,611.865,-113.554,-147.174,-80.984
+0.14,bertweet-base,10,cascade at 4x capacity,0.249,38.431,210.038,594.352,-131.067,-164.812,-98.108
+0.14,bertweet-base,10,cascade at 10x capacity,0.093,46.99,198.462,668.358,-57.061,-78.676,-36.973
+0.14,twitter-roberta-base-irony,1,Gemini alone,1.0,42.145,144.215,186.361,,,
+0.14,twitter-roberta-base-irony,1,base alone,0.0,56.032,220.292,276.325,,,
+0.14,twitter-roberta-base-irony,1,cascade at 2x capacity,0.388,66.205,73.1,139.305,-137.019,-151.642,-122.283
+0.14,twitter-roberta-base-irony,1,cascade at 4x capacity,0.243,65.075,128.338,193.413,-82.911,-95.136,-70.742
+0.14,twitter-roberta-base-irony,1,cascade at 10x capacity,0.098,60.231,165.385,225.615,-50.709,-59.586,-41.986
+0.14,twitter-roberta-base-irony,5,Gemini alone,1.0,42.145,144.215,354.942,,,
+0.14,twitter-roberta-base-irony,5,base alone,0.0,56.032,220.292,500.454,,,
+0.14,twitter-roberta-base-irony,5,cascade at 2x capacity,0.47,46.828,136.608,370.748,-129.705,-155.263,-102.354
+0.14,twitter-roberta-base-irony,5,cascade at 4x capacity,0.247,55.709,124.369,402.916,-97.538,-118.581,-75.436
+0.14,twitter-roberta-base-irony,5,cascade at 10x capacity,0.089,53.933,198.462,468.127,-32.327,-45.255,-20.136
+0.14,twitter-roberta-base-irony,10,Gemini alone,1.0,42.145,144.215,565.669,,,
+0.14,twitter-roberta-base-irony,10,base alone,0.0,56.032,220.292,780.615,,,
+0.14,twitter-roberta-base-irony,10,cascade at 2x capacity,0.368,39.562,195.154,590.771,-189.844,-229.263,-148.56
+0.14,twitter-roberta-base-irony,10,cascade at 4x capacity,0.249,45.536,196.808,652.171,-128.444,-162.553,-94.997
+0.14,twitter-roberta-base-irony,10,cascade at 10x capacity,0.084,51.672,199.785,716.509,-64.106,-87.905,-41.127
+0.14,twitter-roberta-base-sentiment-latest,1,Gemini alone,1.0,42.145,144.215,186.361,,,
+0.14,twitter-roberta-base-sentiment-latest,1,base alone,0.0,55.709,179.938,235.648,,,
+0.14,twitter-roberta-base-sentiment-latest,1,cascade at 2x capacity,0.269,74.925,55.238,130.163,-105.484,-118.35,-92.162
+0.14,twitter-roberta-base-sentiment-latest,1,cascade at 4x capacity,0.225,72.341,69.792,142.134,-93.514,-105.505,-81.28
+0.14,twitter-roberta-base-sentiment-latest,1,cascade at 10x capacity,0.095,63.137,118.085,181.222,-54.426,-63.357,-45.492
+0.14,twitter-roberta-base-sentiment-latest,5,Gemini alone,1.0,42.145,144.215,354.942,,,
+0.14,twitter-roberta-base-sentiment-latest,5,base alone,0.0,55.709,179.938,458.485,,,
+0.14,twitter-roberta-base-sentiment-latest,5,cascade at 2x capacity,0.473,44.89,153.146,377.598,-80.887,-106.192,-54.523
+0.14,twitter-roberta-base-sentiment-latest,5,cascade at 4x capacity,0.228,54.418,145.208,417.295,-41.19,-59.81,-21.667
+0.14,twitter-roberta-base-sentiment-latest,5,cascade at 10x capacity,0.099,57.163,164.723,450.536,-7.949,-20.391,4.824
+0.14,twitter-roberta-base-sentiment-latest,10,Gemini alone,1.0,42.145,144.215,565.669,,,
+0.14,twitter-roberta-base-sentiment-latest,10,base alone,0.0,55.709,179.938,737.032,,,
+0.14,twitter-roberta-base-sentiment-latest,10,cascade at 2x capacity,0.412,32.295,232.2,555.153,-181.879,-223.331,-138.706
+0.14,twitter-roberta-base-sentiment-latest,10,cascade at 4x capacity,0.237,37.785,219.3,597.155,-139.877,-173.827,-107.173
+0.14,twitter-roberta-base-sentiment-latest,10,cascade at 10x capacity,0.098,48.281,197.138,679.953,-57.079,-78.154,-35.047

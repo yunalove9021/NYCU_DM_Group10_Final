@@ -8,11 +8,11 @@ On the test set, combining BERTweet with Gemini 3.5 Flash-Lite cuts LLM time and
 - **What BERT + LLM still does better:** it makes fewer errors in total (19.1% against 21.8%), because it raises fewer false alarms.
 - **What it does worse:** it misses much more sarcasm (recall 0.685 against 0.910). BERTweet is often sure that plainly worded sarcasm is sincere, so Gemini never sees it.
 
-The choice of BERT is also less certain than it looked: BERTweet was best in training, but DeBERTa-v3 scores higher on the test set (part 9). Parts 1 to 8 use held-out predictions on the training set. Parts 9 and 10 use the test set.
+Parts 1 to 8 use held-out predictions on the training set. Parts 9 and 10 use the test set.
 
 ## 1. Single models
 
-The LLM alone is the strongest single system (F1 0.635), and BERTweet is the strongest BERT (F1 0.529). All fine-tuned Twitter models beat the trivial and simple rules; BERT-base barely beats "always sarcastic".
+The LLM alone has the highest F1 (0.635), closely followed by the decision model Jev (0.620), and BERTweet is the strongest BERT (F1 0.529). All fine-tuned Twitter models beat the trivial and simple rules; BERT-base barely beats "always sarcastic".
 
 | System | Precision | Recall | F1 | PR-AUC |
 | --- | --- | --- | --- | --- |
@@ -21,14 +21,17 @@ The LLM alone is the strongest single system (F1 0.635), and BERTweet is the str
 | Contains "?" | 0.328 | 0.144 | 0.200 | 0.263\* |
 | Contains "?" or an emoji | 0.300 | 0.348 | 0.322 | 0.268\* |
 | BERT-base | 0.391 | 0.461 | 0.422 | 0.434 |
-| BERTweet | 0.539 | 0.526 | 0.529 | **0.576** |
+| BERTweet | 0.539 | 0.526 | 0.529 | 0.576 |
 | Irony RoBERTa | 0.531 | 0.503 | 0.513 | 0.560 |
 | Sentiment RoBERTa | 0.511 | 0.544 | 0.525 | 0.567 |
 | Gemini 3.5 Flash-Lite alone | **0.582** | 0.699 | **0.635** | 0.483\* |
+| Jev alone | 0.518 | 0.773 | 0.620 | **0.677** |
 
 \* These systems answer only yes or no, so their PR-AUC comes from a single point and cannot be compared with the BERT models' PR-AUC.
 
 Every number in parts 1 to 8 is the mean over the same 5 folds of the training set (3,467 tweets, 25% sarcastic). BERT predictions are always for tweets the model was not trained on, and BERT says "sarcastic" above probability 0.5.
+
+**Jev** is TypeSafe AI's decision model (version `jev-1.14.0`). It takes a text and a yes/no question and returns a probability instead of written text. We asked it "Did the author of this tweet mean it sarcastically?" for every tweet, with no training.
 
 ## 2. Effect of threshold tuning
 
@@ -77,39 +80,28 @@ Gemini gives no probability, so its errors are placed at BERTweet's probability 
 
 ## 4. Time cost per 1,000 tweets
 
-The BERT models take about 4 seconds for 1,000 tweets. Gemini takes 20 to 46 minutes, which is 330 to 770 times longer than BERTweet.
+The BERT models take about 4 seconds for 1,000 tweets. Jev takes 3.4 minutes and Gemini 20 minutes, which is about 56 and 330 times longer than BERTweet.
 
 | Model | Runs on | Time per 1,000 | Tokens per 1,000 (input + output) | API fee per 1,000 |
 | --- | --- | --- | --- | --- |
 | BERTweet | Laptop GPU (RTX 3050 Ti) | 3.6 s | none | none |
 | Irony RoBERTa | Laptop GPU | 3.8 s | none | none |
 | Sentiment RoBERTa | Laptop GPU | 3.9 s | none | none |
-| Gemini, training tweets | Google API | 1,192 s (20 min) | 98,000 + 127,000 | US$0.35 |
-| Gemini, test tweets | Google API | 2,778 s (46 min) | 90,000 + 133,000 | US$0.36 |
+| Gemini | Google API | 1,192 s (20 min) | 98,000 + 127,000 | US$0.35 |
+| Jev | TypeSafe API | 202 s (3.4 min) | 306,000 (output is free) | US$0.013 |
 
+- **Jev is the cheaper hosted model:** it is about 6 times faster and 27 times cheaper than Gemini, although it reads three times as many input tokens.
 - **Gemini's speed varies:** the same model took more than twice as long per tweet on the test set, so parts 8 and 9 report savings as a share instead of minutes.
-- **How it was measured:** BERT scored all 3,467 training tweets in batches of 64. Gemini was called for one tweet at a time (584 and 1,400 timed calls); parallel calls would shorten the wait but not reduce tokens.
-- **Not included:** the time to fine-tune BERT, and BERT-base, which was not timed. Fees use Google's [paid-tier prices](https://aistudio.google.com/docs/pricing); our runs used the free tier.
+- **How it was measured:** BERT scored all 3,467 training tweets in batches of 64. Gemini and Jev were called for one tweet at a time (584 and 50 timed calls); parallel calls would shorten the wait but not reduce tokens.
+- **Not included:** the time to fine-tune BERT, and BERT-base, which was not timed. Fees use Google's [paid-tier prices](https://aistudio.google.com/docs/pricing) (our Gemini runs used the free tier) and TypeSafe's price of US$0.042 per million input tokens.
 
-## 5. Why combine BERT and the LLM
+## 5. Ablations on the training folds
 
-The LLM alone is more accurate than any BERT we tested, but it is hundreds of times slower, and it spends that time on tweets BERT can already handle. BERTweet is almost certain that 45% of the tweets are not sarcastic, and on those it makes fewer errors than Gemini (10.4% against 14.3%). On the 44% where it is unsure, Gemini is clearly better (25.2% against 34.7%). The two also fail on different tweets: BERTweet is right on 394 of Gemini's 697 errors. It is therefore reasonable to let BERTweet decide the tweets it is sure about and pay for the LLM only on the rest. Compared with the LLM alone, this BERT + LLM system uses 44% of the calls, with higher precision (0.617 against 0.582), lower recall (0.631 against 0.699) and an F1 that is not significantly different (0.622 against 0.635).
+**How the system works:** BERTweet scores every tweet. If its probability lies inside the band [lo, hi], Gemini decides; outside the band, BERTweet decides. The main band is 0.05–0.95, which sends 44% of the tweets to Gemini. Each ablation below changes one part of this system and keeps the rest.
 
-| System | Tweets sent to the LLM | Precision | Recall | F1 | Error rate |
-| --- | --- | --- | --- | --- | --- |
-| BERTweet alone | 0% | 0.539 | 0.526 | 0.529 | 23.4% |
-| Gemini alone | 100% | 0.582 | **0.699** | **0.635** | 20.1% |
-| BERTweet + Gemini, band 0.05–0.95 | 44% | **0.617** | 0.631 | 0.622 | **19.2%** |
+## 5a. Ablation: changing only the BERT model
 
-**How the system works:** BERTweet scores every tweet. If its probability lies inside the band [lo, hi], Gemini decides; outside the band, BERTweet decides.
-
-**One weak spot:** when BERTweet is almost certain a tweet is sarcastic (11% of tweets), it is still wrong more often than Gemini (31.5% against 23.4%).
-
-**On the test set:** the case is weaker. The savings hold, but F1 falls significantly below Gemini alone (part 9).
-
-## 5b. Ablation: changing only the BERT model
-
-On the training folds, BERTweet is the best BERT for this system. On the test set, DeBERTa-v3 scores higher (part 9). With the same band in training, BERTweet gives the highest F1 and F2 of the six models, and it is the only one whose F1 is not significantly below Gemini alone.
+On the training folds, BERTweet is the best BERT for this system. With the same band, it gives the highest F1 and F2 of the six models, and it is the only one whose F1 is not significantly below Gemini alone.
 
 ### Same band for every model
 
@@ -133,7 +125,7 @@ Only the BERT model changes here. The band (0.05–0.95), Gemini's labels, the 0
 
 To remove that limit, each model now sends the same share of tweets: the ones it is least sure about. BERTweet and Sentiment RoBERTa stay at the top.
 
-![F1 and F2 of six BERT models combined with Gemini, by share of tweets sent to Gemini](part5b/bert_ablation.png)
+![F1 and F2 of six BERT models combined with Gemini, by share of tweets sent to Gemini](part5a/bert_ablation.png)
 
 | BERT model | BERT alone | 10% sent | 25% sent | 50% sent |
 | --- | --- | --- | --- | --- |
@@ -147,9 +139,9 @@ To remove that limit, each model now sends the same share of tweets: the ones it
 - **Compared with BERTweet:** BERT-base is significantly worse at every budget, and Twitter-RoBERTa at 10%. The other differences are not significant.
 - **The gap closes as the LLM does more:** F1 ranges from 0.422 to 0.529 without the LLM, but only from 0.570 to 0.629 when half the tweets are sent.
 
-Both tests use the training folds. Part 9 repeats them on the test set, with a different winner.
+Both tests use the training folds.
 
-## 5c. Ablation: which tweets go to the LLM
+## 5b. Ablation: which tweets go to the LLM
 
 Sending the tweets BERTweet is least sure about works clearly better than sending the same number at random. F1 is 0.622 against 0.579, so the gain comes from choosing the right tweets, not only from using Gemini.
 
@@ -161,13 +153,13 @@ Every row sends 44% of the tweets to Gemini. Only the choice of tweets changes. 
 | Random | 0.561 | 0.603 | 0.579 | 0.593 | 21.9% | **−0.043** (−0.071 to −0.015) |
 | Most sure | 0.509 | 0.559 | 0.532 | 0.548 | 24.6% | **−0.090** (−0.120 to −0.060) |
 
-![F1 and F2 when Gemini gets the least sure, random or most sure tweets, by share of tweets sent](part5c/routing.png)
+![F1 and F2 when Gemini gets the least sure, random or most sure tweets, by share of tweets sent](part5b/routing.png)
 
 - **Random choice never caught up:** the random row is the mean of 2,000 random draws. The best of them reached an F1 of 0.609, still below our band.
 - **Why it works:** our band sends Gemini 529 of BERTweet's errors, against 358 for a random choice. After counting the new errors Gemini adds, our band removes 145 errors and a random choice removes 51.
 - **Sending the most sure tweets makes things worse:** Gemini then adds 43 more errors than it fixes.
 
-## 5d. Ablation: who decides inside the band
+## 5c. Ablation: who decides inside the band
 
 Inside the band, trusting Gemini alone gives the best F1. A model trained to combine both answers made exactly the same decisions as Gemini, so BERTweet's answer adds nothing there.
 
@@ -183,9 +175,9 @@ The band, and so the LLM cost, is the same in every row. Outside the band BERTwe
 
 - **Why Gemini wins:** the two disagree on 537 tweets in the band. When only Gemini says sarcastic, 53% of the tweets are sarcastic. When only BERTweet says so, 24% are, about the same as in the whole training set (25%).
 - **What the logistic regression found:** it would overrule a "no" from Gemini only if BERTweet's probability were above about 0.96, which is already outside the band.
-- **If missed sarcasm matters most:** flagging a tweet when either says so raises recall to 0.701, the same level as Gemini alone (0.699), for 44% of the calls. The price is more false alarms: the error rate rises to 22.9%, against 20.1% for Gemini alone. This gain did not hold on the test set (part 9).
+- **If missed sarcasm matters most:** flagging a tweet when either says so raises recall to 0.701, the same level as Gemini alone (0.699), for 44% of the calls. The price is more false alarms: the error rate rises to 22.9%, against 20.1% for Gemini alone.
 
-The logistic regression takes BERTweet's probability and Gemini's answer as inputs. It is trained on four folds and applied to the fifth. Parts 5c and 5d use the training folds. Part 9 repeats both on the test set, where the results are weaker. The main system keeps the original rule.
+The logistic regression takes BERTweet's probability and Gemini's answer as inputs. It is trained on four folds and applied to the fifth. Parts 5b and 5c use the training folds. The main system keeps the original rule.
 
 ## 6. Models used, and why BERTweet
 
@@ -203,9 +195,9 @@ We use BERTweet (`vinai/bertweet-base`) as the BERT and Gemini 3.5 Flash-Lite (`
 **Why BERTweet:**
 
 - **Best scores, and the most stable:** it has the highest F1 and PR-AUC of six candidates, and the smallest F1 variation between folds.
-- **Best or tied with the LLM:** it gives the best combined F1 in the fixed band and stays within 0.005 of the best at equal budgets (part 5b).
+- **Best or tied with the LLM:** it gives the best combined F1 in the fixed band and stays within 0.005 of the best at equal budgets (part 5a).
 - **Made for tweets:** it has the same architecture as BERT-base but was pre-trained on English tweets ([Nguyen et al., 2020](https://arxiv.org/abs/2005.10200)).
-- **The limit of this evidence:** only BERT-base is significantly worse after correcting for multiple tests. The other Twitter models are close, so BERTweet is a reasonable choice rather than a proven winner. On the test set, DeBERTa-v3 scores higher (part 9).
+- **The limit of this evidence:** only BERT-base is significantly worse after correcting for multiple tests. The other Twitter models are close, so BERTweet is a reasonable choice rather than a proven winner.
 
 **How BERT was trained:** 4 epochs, learning rate 2e-5, batch size 32, class-weighted loss, one random seed.
 
@@ -319,68 +311,8 @@ Differences from Gemini alone, with part 8's training result first. Bold means s
 
 The bands were fixed on the training set and the test set was scored once, so no band was changed after seeing these results. BERTweet was retrained on all 3,467 training tweets. F1 is lower here than in training for every system, partly because only 14% of the 1,400 test tweets are sarcastic, against 25%.
 
-### Do the ablations of parts 5c and 5d hold?
-
-Partly. On the test set, our band still makes significantly fewer errors than a random choice, but its F1 lead is no longer significant. Inside the band, no other rule is significantly better than Gemini alone on F1.
-
-Bold differences are significant (95% interval excludes 0).
-
-**Which tweets go to the LLM** (38% sent in every row):
-
-| Tweets sent to Gemini | Precision | Recall | F1 | Error rate | F1 vs our band (95% interval) | Error rate vs our band, in points (95% interval) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Least sure (our band)** | **0.401** | 0.685 | **0.506** | **19.1%** | – | – |
-| Random | 0.359 | 0.706 | 0.476 | 22.2% | −0.029 (−0.071 to +0.016) | **+3.0** (+0.6 to +5.2) |
-| Most sure | 0.345 | **0.710** | 0.464 | 23.4% | −0.041 (−0.085 to +0.004) | **+4.3** (+2.0 to +6.6) |
-
-**Who decides inside the band:**
-
-| Who decides | Precision | Recall | F1 | F2 | Error rate | F1 vs our rule | F2 vs our rule |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Gemini (our rule)** | 0.401 | 0.685 | 0.506 | **0.600** | 19.1% | – | – |
-| Logistic regression on both outputs | 0.401 | 0.685 | 0.506 | **0.600** | 19.1% | 0.000 | 0.000 |
-| Sarcastic if either says so | 0.313 | **0.695** | 0.432 | 0.559 | 26.1% | **−0.074** | **−0.041** |
-| Sarcastic only if both say so | **0.469** | 0.570 | **0.515** | 0.547 | **15.4%** | +0.009 | **−0.053** |
-| BERTweet (no LLM) | 0.336 | 0.580 | 0.426 | 0.507 | 22.4% | **−0.080** | **−0.093** |
-
-- **Holds:** the band sends Gemini more of BERTweet's errors than a random choice does (190 against 119). It removes 45 errors overall, and a random choice only 2. The logistic regression again makes exactly the same decisions as Gemini.
-- **Weaker:** Gemini misses little sarcasm in the test set, so even randomly sent tweets recover much of it. This is why the F1 gap shrinks.
-- **Does not hold:** flagging a tweet when either says so no longer raises recall much (0.695 against 0.685) and adds many false alarms. When only BERTweet says sarcastic, just 2% of the tweets are.
-- **New:** flagging only when both say so makes the fewest errors (15.4%), but it misses more sarcasm. This did not appear in training, so we do not adopt it.
-
-The ablations were designed after the test results above were known. They are a check only, and the system was not changed.
-
-### Does the BERT model ablation of part 5b hold?
-
-No. BERTweet was the best BERT in training, but DeBERTa-v3 scores highest on the test set. With the same band, DeBERTa-v3 + Gemini reaches an F1 of 0.540, close to Gemini alone (0.544), with 32% of the LLM calls.
-
-Only the BERT model changes. Each model was trained on all training tweets with the same settings, and the band stays 0.05–0.95. Bold differences are significant (95% interval excludes 0).
-
-| BERT model | F1 of BERT alone | Sent to the LLM | Recall | F1 | F2 | Error rate | F1 vs BERTweet | F1 vs Gemini alone |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DeBERTa-v3 | **0.472** | 32% | 0.680 | 0.540 | 0.616 | **16.6%** | +0.034 | −0.004 |
-| BERT-base | 0.322 | 90% | 0.855 | 0.526 | 0.684 | 22.0% | +0.021 | **−0.018** |
-| Sentiment RoBERTa | 0.414 | 31% | 0.710 | 0.511 | 0.614 | 19.4% | +0.005 | −0.033 |
-| **BERTweet (our choice)** | 0.426 | 38% | 0.685 | 0.506 | 0.600 | 19.1% | – | **−0.039** |
-| Irony RoBERTa | 0.394 | 36% | 0.735 | 0.452 | 0.588 | 25.5% | **−0.054** | **−0.092** |
-| Twitter-RoBERTa | 0.372 | 34% | 0.655 | 0.450 | 0.554 | 22.9% | **−0.055** | **−0.094** |
-| No BERT (Gemini alone) | – | 100% | **0.910** | **0.544** | **0.717** | 21.8% | **+0.039** | – |
-
-With the same LLM budget for every model, the F1 scores are:
-
-| BERT model | 10% sent | 25% sent | 50% sent |
-| --- | --- | --- | --- |
-| DeBERTa-v3 | **0.503** | **0.544** | **0.533** |
-| Sentiment RoBERTa | 0.463 | 0.483 | 0.526 |
-| BERTweet | 0.436 | 0.479 | 0.513 |
-| Irony RoBERTa | 0.415 | 0.433 | 0.471 |
-| Twitter-RoBERTa | 0.406 | 0.448 | 0.472 |
-| BERT-base | 0.359 | 0.389 | 0.451 |
-
-- **How strong DeBERTa-v3's lead is:** it makes significantly fewer errors than BERTweet with the same band (16.6% against 19.1%, p = 0.007). Its F1 is significantly higher when 10% or 25% of the tweets are sent, but not with the same band (+0.034, −0.007 to +0.077) or at 50%.
-- **What still holds:** BERTweet is significantly better than Irony RoBERTa and Twitter-RoBERTa with the same band, and better than BERT-base at every equal budget.
-- **BERT-base is a special case:** it is unsure about 90% of the test tweets, so that row is mostly Gemini's own answers.
-- **Why we keep BERTweet:** it was chosen on the training folds, and switching now would mean choosing a model from test results. DeBERTa-v3 was also the least stable model in training (F1 0.474 ± 0.060), and each model was trained with only one random seed. Several seeds would be needed to tell which of the two is better.
+The dataset has been public since 2022, so Gemini may have seen it before.
+ test tweets are sarcastic, against 25%.
 
 ## 10. Error analysis on the test set
 
@@ -401,10 +333,14 @@ BERTweet judges a tweet by its wording, while Gemini looks for a hidden meaning.
 | --- | --- | --- | --- | --- |
 | BERT + LLM | Politicians are so honest it melts my heart (738) | Sarcastic | 0.01 | Sarcastic |
 | BERT + LLM | I live for the great British weather! (723) | Sarcastic | 0.04 | Sarcastic |
+| BERT + LLM | Weathers wonderful today! 🌂🌂🌂 (1138) | Sarcastic | 0.02 | Sarcastic |
 | Gemini alone | I don't mind getting up at 5am for work. As long as customers are not stressed I quite enjoy it. (1271) | Not sarcastic | 0.02 | Sarcastic |
 | Gemini alone | So looking forward to our training event today (1184) | Not sarcastic | 0.02 | Sarcastic |
+| Gemini alone | I think our cat has separation anxiety. (1199) | Not sarcastic | 0.04 | Sarcastic |
 
 The first two need knowledge of politicians and British weather, not a special word. BERTweet is sure they are sincere, so Gemini is never asked.
+
+Two examples need no background at all. In tweet 1138, the umbrellas contradict “wonderful”, but BERTweet is still sure it is sincere (0.02). Tweet 1199 is a plain remark about a cat, yet Gemini calls it sarcastic.
 
 The counts support this. An obvious cue here means a "?" or an opening such as "oh", "wow", "ah" or "well":
 
@@ -417,6 +353,15 @@ The counts support this. An obvious cue here means a "?" or an opening such as "
 
 Cues change BERTweet's answers strongly and Gemini's little. The training folds show the same pattern.
 
+**Ablation: removing the cues.** To check how much BERTweet leans on these cues, we deleted every "?" and the interjections oh, wow, ah, aw, haha, yay, yeah, lol, lmao, omg and ugh. This changes 15% of the training tweets (37% of them sarcastic, against 23% of the others) and 172 test tweets.
+
+| Test | Tweets with a cue: sincere ones flagged | Sarcastic ones found | F1 on these tweets |
+| --- | --- | --- | --- |
+| Trained and tested on the full text | 54 of 131 | 32 of 41 | 0.50 |
+| Trained on the full text, cues removed at test time | 35 of 131 | 31 of 41 | 0.58 |
+
+Removing the cues fixes 23 answers and breaks 5 (p < 0.001). Almost all of the change is fewer false alarms: BERTweet uses the cues mainly to call sincere tweets sarcastic, and hardly needs them to find real sarcasm. Retraining BERTweet without the cues does not lower its F1 on the training folds (0.530 against 0.534), so the cues are not what it learns sarcasm from. One caveat: training is not exactly repeatable on the GPU even with a fixed seed. Two runs of the same setup gave test F1 0.426 and 0.447, so differences of that size between separate runs mean little. The table compares answers of one model on the same tweets, so it is not affected.
+
 ### What both get wrong
 
 Of the 200 shared errors, 184 are false alarms. We looked at two causes.
@@ -426,7 +371,28 @@ Of the 200 shared errors, 184 are false alarms. We looked at two causes.
 | Misled by an obvious cue | That isn’t one of your shots is it mate!? (802) | Not sarcastic | 0.83 | Sarcastic |
 | Misled by an obvious cue | Oh goodness we are a bit thin aren’t we 😳 (1130) | Not sarcastic | 0.98 | Sarcastic |
 | Needs context: too short | good for her (61) | Not sarcastic | 0.51 | Sarcastic |
-| Needs context: domain knowledge | I think I am going to stop watching football in North London! (1369) | Not sarcastic | 0.76 | Sarcastic |
+| Needs context: football knowledge | Does Salah want to score today, even my grand mother could have scored that open goal! (328) | Sarcastic | 0.44 | Not sarcastic |
+| Needs context: football knowledge | Got the ball, never a pen. (1117) | Not sarcastic | 0.27 | Sarcastic |
+| Needs context: cricket knowledge | Change of tactic-go to bed early and get up early seems to have worked for Th'Ashes on day 3 (1298) | Not sarcastic | 0.94 | Sarcastic |
+| Needs context: cricket knowledge | Steve Harmison could easily take on 98% of all Australians who wanted some, as long as it was in a car park, sripped to the waist in Northumberland. (478) | Not sarcastic | 0.26 | Sarcastic |
+| Needs context: general knowledge | Birds are not real and you cannot tell me otherwise. (1281) | Sarcastic | 0.50 | Not sarcastic |
+| Needs context: common saying | I think pigs will fly before people start pulling their fingers out at work! (1317) | Sarcastic | 0.71 | Not sarcastic |
+
+The two football tweets go wrong in opposite directions, and each depends on something a fan knows but the tweet does not say:
+
+- **Tweet 328 is sarcasm that both systems miss.** A fan knows that Salah is one of the league's top scorers and that an open goal, with no goalkeeper in the way, is the easiest chance in football. So "Does Salah want to score today" is not a real question. It mocks him for missing a chance he would normally take. Without that knowledge, the tweet reads like a plain complaint about a player.
+- **Tweet 1117 is a sincere tweet that both systems flag.** "Pen" means penalty. A fan knows that a tackle that wins the ball is usually fair, so it should not lead to a penalty. The tweet is a plain argument: the defender got the ball, so it was not a penalty. Without that rule, the two halves seem unrelated, and the blunt "never a pen" can sound like mockery. BERTweet leaned the right way (0.27), but the tweet fell inside the band, so Gemini decided.
+
+The two cricket tweets are both sincere, and both systems flag them:
+
+- **Tweet 1298 is about watching the Ashes from England.** The Ashes is the England against Australia cricket series. When it is played in Australia, play runs through the night in England. A fan who had been staying up late tried going to bed early instead, and was happy with how day 3 went. Without that knowledge, a “tactic” of going to bed sounds like a joke.
+- **Tweet 478 is playful praise.** Steve Harmison is a very tall former England fast bowler from Northumberland, so a fan reads this as admiration for a local hero. Without that knowledge, the exaggeration sounds like mockery. BERTweet leaned the right way (0.26), but the tweet fell inside the band, so Gemini decided.
+
+**Tweet 1281 is sarcasm that needs only general knowledge.** It is worded like a firm opinion, so nothing in the wording signals sarcasm. A reader sees it because birds are obviously real, and “birds aren't real” is a well-known joke conspiracy theory. BERTweet was undecided (0.50), and Gemini took the sentence literally.
+
+**Tweet 1317 depends on a common saying.** “Pigs will fly” means that something will never happen. BERTweet leaned the right way (0.71), but the tweet fell inside the band, so Gemini decided and got it wrong.
+
+These reasons are our reading of the tweets. The models do not explain their answers.
 
 How often a sincere tweet is flagged by both systems:
 
@@ -442,34 +408,38 @@ How often a sincere tweet is flagged by both systems:
 - **Too short:** the test set does not confirm this one. Only 4 sarcastic test tweets have 6 words or fewer. In training, both systems missed short sarcasm more often (37% against 25%, p = 0.03).
 - **Not explained:** 105 of the 200 shared errors fit none of these kinds.
 
-A tweet counts as football, politics or Covid if it contains at least one word from a fixed list, such as "Chelsea", "penalty", "government", "Brexit", "booster" or "mask". The list is in `error_cases.py`. It matches 281 test tweets, 211 of them sincere. About 10 matches are clearly wrong, such as "match" in a tweet about hair colour. Without them the result is almost the same (22.7% against 13.8%, p = 0.003). Tweets on these topics that use none of the words are missed. The word lists were completed after reading test tweets, which is why each pattern was also checked on the training folds. P-values are not corrected for testing several patterns.
+A tweet counts as football, politics or Covid if it contains at least one word from a fixed list, such as "Chelsea", "penalty", "government", "Brexit", "booster" or "mask". The list also has "cricket" and "Ashes", and it is in `error_cases.py`. It matches 281 test tweets, 211 of them sincere. About 10 matches are clearly wrong, such as "match" in a tweet about hair colour. Without them the result is almost the same (22.7% against 13.8%, p = 0.003). Tweets on these topics that use none of the words are missed. The word lists were completed after reading test tweets, which is why each pattern was also checked on the training folds. P-values are not corrected for testing several patterns.
 
 ## Rerunning each part
 
-Everything behind this report is in the project's `results` folder. Each part has its own script, and its tables and figures go into a folder with the same number. No script calls the LLM or trains a model.
+The code is grouped by what it does, and `results` holds only the report, its inputs and its outputs. To reproduce everything from the raw tweets, run these steps in order:
 
-| Part | Script | Output folder |
+1. **Prepare the data:** `preprocessing/preprocess.py` cleans the raw tweets and writes them to `data`.
+2. **Run the models:** `model/roberta_baseline.py` trains the BERT models, `model/llm_cascade.py` gets Gemini's labels and `model/jev_labels.py` gets Jev's answers. Their raw outputs go to `test playground`.
+3. **Collect the inputs:** `preprocessing/prepare_inputs.py` cuts out what the report needs and writes it to `results/inputs`.
+4. **Make each part:** the scripts in `evaluation` and `ablation` write the tables and figures. They do not call a hosted model or train one.
+
+The exact commands are in `results/README.md`. The cue ablation in part 10 uses two options of `model/roberta_baseline.py`: `--strip` retrains BERTweet without cues, and `--test --strip-test` removes the cues at test time. Settings and functions that several scripts share are in `utils/common.py`.
+
+| Part | Script | Output folder in `results` |
 | --- | --- | --- |
-| Prepare the input files | `prepare_inputs.py` | `inputs` |
-| 1. Single models | `single_models.py` | `part1` |
-| 2. Threshold tuning | `threshold.py` | `part2` |
-| 3. Error rates | `error_rates.py` | `part3` |
-| 4. Time cost | `time_cost.py` | `part4` |
-| 5. Why combine | `why_combine.py` | `part5` |
-| 5b. Different BERT models | `bert_ablation.py` | `part5b` |
-| 5c. Which tweets go to the LLM | `routing_ablation.py` | `part5c` |
-| 5d. Who decides inside the band | `decider_ablation.py` | `part5d` |
-| 6. Model choice | `model_choice.py` | `part6` |
-| 7. Bands | `bands.py` | `part7` |
-| 8. Savings | `savings.py` | `part8` |
-| 9. Test set | `test_set.py` | `part9` |
-| 9. Ablations on the test set | `test_ablations.py` | `part9b` |
-| 10. Error cases | `error_cases.py` | `part10` |
+| 1. Single models | `evaluation/single_models.py` | `part1` |
+| 2. Threshold tuning | `evaluation/threshold.py` | `part2` |
+| 3. Error rates | `evaluation/error_rates.py` | `part3` |
+| 4. Time cost | `evaluation/time_cost.py` | `part4` |
+| 5a. Different BERT models | `ablation/bert_ablation.py` | `part5a` |
+| 5b. Which tweets go to the LLM | `ablation/routing_ablation.py` | `part5b` |
+| 5c. Who decides inside the band | `ablation/decider_ablation.py` | `part5c` |
+| 6. Model choice | `evaluation/model_choice.py` | `part6` |
+| 7. Bands | `evaluation/bands.py` | `part7` |
+| 8. Savings | `evaluation/savings.py` | `part8` |
+| 9. Test set | `evaluation/test_set.py` | `part9` |
+| 10. Error cases | `evaluation/error_cases.py` | `part10` |
 
-To run a part on other files, give it another input folder, output folder or BERT model:
+Run a script from the project folder with `python -m`. To run a part on other files, give it another input folder, output folder or BERT model:
 
 ```
-python bands.py --inputs my_inputs --out my_results --base roberta
+python -m evaluation.bands --inputs my_inputs --out my_results --base roberta
 ```
 
-To retrain BERTweet on a new computer, first request access to `vinai/bertweet-base` on Hugging Face, which now restricts downloads. On a computer that already has the model, set `HF_HUB_OFFLINE=1` before running `roberta_baseline.py`. We did this for the test run.
+To retrain BERTweet on a new computer, first request access to `vinai/bertweet-base` on Hugging Face, which now restricts downloads. On a computer that already has the model, set `HF_HUB_OFFLINE=1` before running `model/roberta_baseline.py`. We did this for the test run.

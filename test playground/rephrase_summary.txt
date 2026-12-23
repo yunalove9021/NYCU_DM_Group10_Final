@@ -1,0 +1,21 @@
+867 pairs; threshold 0.401 (tuned on SimCSE+LR out-of-fold probabilities)
+cosine own rephrase  mean 0.528  median 0.555
+cosine random other  mean 0.076  median 0.077
+pair accuracy (P tweet > P rephrase): 0.642   (chance 0.5)
+mean P(sarcastic): tweet 0.516, rephrase 0.397
+flagged sarcastic at threshold: tweet 0.609, rephrase 0.451
+
+                       n  cos_own  pair_acc
+similarity_quartile                        
+Q1 least similar     217    0.240     0.571
+Q2                   217    0.475     0.659
+Q3                   216    0.616     0.671
+Q4 most similar      217    0.783     0.668
+
+               type   n  pair_acc  cos_own
+            sarcasm 713     0.661    0.523
+              irony 155     0.555    0.553
+             satire  25     0.400    0.447
+     understatement  10     0.700    0.520
+      overstatement  40     0.650    0.636
+rhetorical_question 101     0.614    0.536

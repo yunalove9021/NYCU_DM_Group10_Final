@@ -1,0 +1,40 @@
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0', 'fold': 0, 'epochs': 16, 'f1': 0.3130434782608696, 'pr_auc': 0.3189356056214572}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0', 'fold': 1, 'epochs': 18, 'f1': 0.2746478873239437, 'pr_auc': 0.31799214665293424}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0', 'fold': 2, 'epochs': 11, 'f1': 0.3125, 'pr_auc': 0.3468410033594644}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0', 'fold': 3, 'epochs': 4, 'f1': 0.3089887640449438, 'pr_auc': 0.28303499939268867}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0', 'fold': 4, 'epochs': 8, 'f1': 0.3932038834951456, 'pr_auc': 0.3684256114275963}
+         f1  pr_auc
+mean  0.320   0.327
+std   0.044   0.032
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.25', 'fold': 0, 'epochs': 16, 'f1': 0.33787465940054495, 'pr_auc': 0.31594370667241894}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.25', 'fold': 1, 'epochs': 18, 'f1': 0.24060150375939848, 'pr_auc': 0.3257075139948724}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.25', 'fold': 2, 'epochs': 7, 'f1': 0.3889908256880734, 'pr_auc': 0.308288183243058}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.25', 'fold': 3, 'epochs': 10, 'f1': 0.30128205128205127, 'pr_auc': 0.3281964735020335}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.25', 'fold': 4, 'epochs': 14, 'f1': 0.31486880466472306, 'pr_auc': 0.32925953986231427}
+         f1  pr_auc
+mean  0.317   0.321
+std   0.054   0.009
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.5', 'fold': 0, 'epochs': 15, 'f1': 0.375, 'pr_auc': 0.3301921525546599}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.5', 'fold': 1, 'epochs': 20, 'f1': 0.2339622641509434, 'pr_auc': 0.32562397503062457}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.5', 'fold': 2, 'epochs': 4, 'f1': 0.35648148148148145, 'pr_auc': 0.29679641845042026}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.5', 'fold': 3, 'epochs': 6, 'f1': 0.33766233766233766, 'pr_auc': 0.3107720600977451}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.5', 'fold': 4, 'epochs': 14, 'f1': 0.31976744186046513, 'pr_auc': 0.3180816790726245}
+         f1  pr_auc
+mean  0.325   0.316
+std   0.055   0.013
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.75', 'fold': 0, 'epochs': 1, 'f1': 0.0, 'pr_auc': 0.2712891468004796}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.75', 'fold': 1, 'epochs': 18, 'f1': 0.2, 'pr_auc': 0.3318141780808286}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.75', 'fold': 2, 'epochs': 3, 'f1': 0.2413793103448276, 'pr_auc': 0.28592900989235576}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.75', 'fold': 3, 'epochs': 6, 'f1': 0.3613861386138614, 'pr_auc': 0.31259325058668896}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=0.75', 'fold': 4, 'epochs': 14, 'f1': 0.31044776119402984, 'pr_auc': 0.31462446112704595}
+         f1  pr_auc
+mean  0.223   0.303
+std   0.139   0.024
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=1', 'fold': 0, 'epochs': 1, 'f1': 0.0, 'pr_auc': 0.26559195251178536}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=1', 'fold': 1, 'epochs': 10, 'f1': 0.3415977961432507, 'pr_auc': 0.3075752524788967}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=1', 'fold': 2, 'epochs': 2, 'f1': 0.3658119658119658, 'pr_auc': 0.27286847271112635}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=1', 'fold': 3, 'epochs': 10, 'f1': 0.3426791277258567, 'pr_auc': 0.3441153335106619}
+{'method': 'GCN: BiLSTM + dependency GCN + attention rho=1', 'fold': 4, 'epochs': 14, 'f1': 0.3136094674556213, 'pr_auc': 0.3007637698554127}
+         f1  pr_auc
+mean  0.273   0.298
+std   0.154   0.031
