@@ -14,22 +14,24 @@ Parts 1 to 8 use held-out predictions on the training set. Parts 9 and 10 use th
 
 The LLM alone has the highest F1 (0.635), closely followed by the decision model Jev (0.620), and BERTweet is the strongest BERT (F1 0.529). All fine-tuned Twitter models beat the trivial and simple rules; BERT-base barely beats "always sarcastic".
 
-| System | Precision | Recall | F1 | PR-AUC |
+| System | Precision | Recall | F1 ± std (95% interval) | PR-AUC |
 | --- | --- | --- | --- | --- |
-| Always not sarcastic | 0.000 | 0.000 | 0.000 | 0.250\* |
-| Always sarcastic | 0.250 | 1.000 | 0.400 | 0.250\* |
-| Contains "?" | 0.328 | 0.144 | 0.200 | 0.263\* |
-| Contains "?" or an emoji | 0.300 | 0.348 | 0.322 | 0.268\* |
-| BERT-base | 0.391 | 0.461 | 0.422 | 0.434 |
-| BERTweet | 0.539 | 0.526 | 0.529 | 0.576 |
-| Irony RoBERTa | 0.531 | 0.503 | 0.513 | 0.560 |
-| Sentiment RoBERTa | 0.511 | 0.544 | 0.525 | 0.567 |
-| Gemini 3.5 Flash-Lite alone | **0.582** | 0.699 | **0.635** | 0.483\* |
-| Jev alone | 0.518 | 0.773 | 0.620 | **0.677** |
+| Always not sarcastic | 0.000 | 0.000 | 0.000 ± 0.000 (0.000–0.000) | 0.250\* |
+| Always sarcastic | 0.250 | 1.000 | 0.400 ± 0.001 (0.382–0.418) | 0.250\* |
+| Contains "?" | 0.328 | 0.144 | 0.200 ± 0.044 (0.172–0.231) | 0.263\* |
+| Contains "?" or an emoji | 0.300 | 0.348 | 0.322 ± 0.027 (0.296–0.348) | 0.268\* |
+| BERT-base | 0.391 | 0.461 | 0.422 ± 0.022 (0.395–0.449) | 0.434 |
+| BERTweet | 0.539 | 0.526 | 0.529 ± 0.017 (0.500–0.558) | 0.576 |
+| Irony RoBERTa | 0.531 | 0.503 | 0.513 ± 0.034 (0.485–0.542) | 0.560 |
+| Sentiment RoBERTa | 0.511 | 0.544 | 0.525 ± 0.036 (0.497–0.554) | 0.567 |
+| Gemini 3.5 Flash-Lite alone | **0.582** | 0.699 | **0.635 ± 0.031 (0.609–0.659)** | 0.483\* |
+| Jev alone | 0.518 | 0.773 | 0.620 ± 0.015 (0.596–0.644) | **0.677** |
 
 \* These systems answer only yes or no, so their PR-AUC comes from a single point and cannot be compared with the BERT models' PR-AUC.
 
 Every number in parts 1 to 8 is the mean over the same 5 folds of the training set (3,467 tweets, 25% sarcastic). BERT predictions are always for tweets the model was not trained on, and BERT says "sarcastic" above probability 0.5.
+
+**How F1 is written in the tables:** 0.529 ± 0.017 (0.500–0.558) means a mean of 0.529 over the five folds, a standard deviation of 0.017 between the folds, and a 95% bootstrap interval of 0.500–0.558. The interval is for the F1 of all tweets taken together, so it is not always centred on the mean of the folds. Part 8 explains how to read both.
 
 **Jev** is TypeSafe AI's decision model (version `jev-1.14.0`). It takes a text and a yes/no question and returns a probability instead of written text. We asked it "Did the author of this tweet mean it sarcastically?" for every tweet, with no training.
 
@@ -39,16 +41,16 @@ Tuning the threshold does not significantly improve F1 for any of the four BERT 
 
 ![Precision, recall and F1 of four BERT models at every threshold, with 0.5 and the tuned range marked](part2/threshold_curves.png)
 
-| Model | Threshold | Precision | Recall | F1 | F2 | Error rate |
+| Model | Threshold | Precision | Recall | F1 ± std (95% interval) | F2 | Error rate |
 | --- | --- | --- | --- | --- | --- | --- |
-| BERT-base | 0.5 | 0.391 | 0.461 | 0.422 | 0.445 | 31.5% |
-| BERT-base | tuned, 0.13–0.27 | 0.357 | 0.573 | 0.439 | 0.510 | 36.7% |
-| BERTweet | 0.5 | 0.539 | 0.526 | 0.529 | 0.526 | 23.4% |
-| BERTweet | tuned, 0.21–0.27 | 0.483 | 0.621 | 0.541 | 0.585 | 26.4% |
-| Irony RoBERTa | 0.5 | 0.531 | 0.503 | 0.513 | 0.506 | 23.8% |
-| Irony RoBERTa | tuned, 0.05–0.45 | 0.456 | 0.600 | 0.504 | 0.553 | 29.2% |
-| Sentiment RoBERTa | 0.5 | 0.511 | 0.544 | 0.525 | 0.536 | 24.5% |
-| Sentiment RoBERTa | tuned, 0.33–0.35 | 0.490 | 0.602 | 0.539 | 0.575 | 25.6% |
+| BERT-base | 0.5 | 0.391 | 0.461 | 0.422 ± 0.022 (0.395–0.449) | 0.445 | 31.5% |
+| BERT-base | tuned, 0.13–0.27 | 0.357 | 0.573 | 0.439 ± 0.015 (0.413–0.463) | 0.510 | 36.7% |
+| BERTweet | 0.5 | 0.539 | 0.526 | 0.529 ± 0.017 (0.500–0.558) | 0.526 | 23.4% |
+| BERTweet | tuned, 0.21–0.27 | 0.483 | 0.621 | 0.541 ± 0.014 (0.512–0.566) | 0.585 | 26.4% |
+| Irony RoBERTa | 0.5 | 0.531 | 0.503 | 0.513 ± 0.034 (0.485–0.542) | 0.506 | 23.8% |
+| Irony RoBERTa | tuned, 0.05–0.45 | 0.456 | 0.600 | 0.504 ± 0.023 (0.479–0.532) | 0.553 | 29.2% |
+| Sentiment RoBERTa | 0.5 | 0.511 | 0.544 | 0.525 ± 0.036 (0.497–0.554) | 0.536 | 24.5% |
+| Sentiment RoBERTa | tuned, 0.33–0.35 | 0.490 | 0.602 | 0.539 ± 0.032 (0.513–0.567) | 0.575 | 25.6% |
 
 - **F2 does improve** for all four models (p from 0.003 to 0.033), because F2 gives recall more weight than precision. Tune the threshold if missing sarcasm is the bigger problem.
 - **The error rate rises** by 1 to 5 points, because the extra "sarcastic" answers include many false alarms.
@@ -107,15 +109,15 @@ On the training folds, BERTweet is the best BERT for this system. With the same 
 
 Only the BERT model changes here. The band (0.05–0.95), Gemini's labels, the 0.5 threshold and the training folds stay the same. Bold differences are significant (95% interval excludes 0).
 
-| BERT model | Sent to the LLM | Precision | Recall | F1 | F2 | Error rate | F1 vs BERTweet | F1 vs Gemini alone |
+| BERT model | Sent to the LLM | Precision | Recall | F1 ± std (95% interval) | F2 | Error rate | F1 vs BERTweet | F1 vs Gemini alone |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **BERTweet** | 44% | 0.617 | 0.631 | **0.622** | **0.627** | **19.2%** | – | −0.013 |
-| Sentiment RoBERTa | 35% | 0.604 | 0.613 | 0.607 | 0.610 | 19.8% | −0.015 | **−0.028** |
-| Irony RoBERTa | 32% | 0.627 | 0.574 | 0.598 | 0.583 | 19.3% | **−0.024** | **−0.037** |
-| BERT-base | 55% | 0.568 | 0.613 | 0.589 | 0.603 | 21.3% | **−0.033** | **−0.046** |
-| DeBERTa-v3 | 28% | 0.636 | 0.550 | 0.580 | 0.560 | 19.6% | **−0.042** | **−0.055** |
-| Twitter-RoBERTa | 28% | 0.630 | 0.531 | 0.574 | 0.547 | 19.7% | **−0.048** | **−0.061** |
-| No BERT (Gemini alone) | 100% | 0.582 | 0.699 | 0.635 | 0.672 | 20.1% | +0.013 | – |
+| **BERTweet** | 44% | 0.617 | 0.631 | **0.622 ± 0.022 (0.596–0.648)** | **0.627** | **19.2%** | – | −0.013 |
+| Sentiment RoBERTa | 35% | 0.604 | 0.613 | 0.607 ± 0.046 (0.580–0.633) | 0.610 | 19.8% | −0.015 | **−0.028** |
+| Irony RoBERTa | 32% | 0.627 | 0.574 | 0.598 ± 0.037 (0.571–0.626) | 0.583 | 19.3% | **−0.024** | **−0.037** |
+| BERT-base | 55% | 0.568 | 0.613 | 0.589 ± 0.062 (0.561–0.615) | 0.603 | 21.3% | **−0.033** | **−0.046** |
+| DeBERTa-v3 | 28% | 0.636 | 0.550 | 0.580 ± 0.051 (0.556–0.612) | 0.560 | 19.6% | **−0.042** | **−0.055** |
+| Twitter-RoBERTa | 28% | 0.630 | 0.531 | 0.574 ± 0.033 (0.545–0.604) | 0.547 | 19.7% | **−0.048** | **−0.061** |
+| No BERT (Gemini alone) | 100% | 0.582 | 0.699 | 0.635 ± 0.031 (0.609–0.659) | 0.672 | 20.1% | +0.013 | – |
 
 - **BERTweet against the others:** its F1 is significantly higher than every model except Sentiment RoBERTa.
 - **BERT-base:** it sends the most tweets to Gemini (55%) and still has a lower F1 than BERTweet, so more LLM calls do not make up for a weaker BERT.
@@ -129,12 +131,12 @@ To remove that limit, each model now sends the same share of tweets: the ones it
 
 | BERT model | BERT alone | 10% sent | 25% sent | 50% sent |
 | --- | --- | --- | --- | --- |
-| BERTweet | **0.529** | **0.556** | 0.587 | 0.628 |
-| Sentiment RoBERTa | 0.525 | 0.553 | **0.592** | **0.629** |
-| Irony RoBERTa | 0.513 | 0.542 | 0.583 | 0.617 |
-| Twitter-RoBERTa | 0.500 | 0.527 | 0.567 | 0.610 |
-| DeBERTa-v3 | 0.474 | 0.522 | 0.567 | 0.617 |
-| BERT-base | 0.422 | 0.454 | 0.503 | 0.570 |
+| BERTweet | **0.529 ± 0.017 (0.500–0.558)** | **0.556 ± 0.015 (0.527–0.585)** | 0.587 ± 0.029 (0.559–0.614) | 0.628 ± 0.029 (0.602–0.653) |
+| Sentiment RoBERTa | 0.525 ± 0.036 (0.497–0.554) | 0.553 ± 0.043 (0.525–0.581) | **0.592 ± 0.044 (0.564–0.619)** | **0.629 ± 0.036 (0.603–0.656)** |
+| Irony RoBERTa | 0.513 ± 0.034 (0.485–0.542) | 0.542 ± 0.042 (0.513–0.570) | 0.583 ± 0.049 (0.555–0.611) | 0.617 ± 0.044 (0.591–0.644) |
+| Twitter-RoBERTa | 0.500 ± 0.054 (0.472–0.533) | 0.527 ± 0.029 (0.497–0.558) | 0.567 ± 0.035 (0.539–0.598) | 0.610 ± 0.031 (0.582–0.636) |
+| DeBERTa-v3 | 0.474 ± 0.060 (0.451–0.508) | 0.522 ± 0.057 (0.497–0.557) | 0.567 ± 0.051 (0.543–0.600) | 0.617 ± 0.039 (0.594–0.646) |
+| BERT-base | 0.422 ± 0.022 (0.395–0.449) | 0.454 ± 0.020 (0.425–0.480) | 0.503 ± 0.018 (0.475–0.531) | 0.570 ± 0.061 (0.542–0.597) |
 
 - **Compared with BERTweet:** BERT-base is significantly worse at every budget, and Twitter-RoBERTa at 10%. The other differences are not significant.
 - **The gap closes as the LLM does more:** F1 ranges from 0.422 to 0.529 without the LLM, but only from 0.570 to 0.629 when half the tweets are sent.
@@ -147,15 +149,15 @@ Sending the tweets BERTweet is least sure about works clearly better than sendin
 
 Every row sends 44% of the tweets to Gemini. Only the choice of tweets changes. Bold differences are significant (95% interval excludes 0).
 
-| Tweets sent to Gemini | Precision | Recall | F1 | F2 | Error rate | F1 vs our band (95% interval) |
+| Tweets sent to Gemini | Precision | Recall | F1 ± std (95% interval) | F2 | Error rate | F1 vs our band (95% interval) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Least sure (our band)** | 0.617 | 0.631 | **0.622** | **0.627** | **19.2%** | – |
-| Random | 0.561 | 0.603 | 0.579 | 0.593 | 21.9% | **−0.043** (−0.071 to −0.015) |
-| Most sure | 0.509 | 0.559 | 0.532 | 0.548 | 24.6% | **−0.090** (−0.120 to −0.060) |
+| **Least sure (our band)** | 0.617 | 0.631 | **0.622 ± 0.022 (0.596–0.648)** | **0.627** | **19.2%** | – |
+| Random | 0.561 | 0.603 | 0.579 ± 0.019 (0.548–0.610) | 0.593 | 21.9% | **−0.043** (−0.071 to −0.015) |
+| Most sure | 0.509 | 0.559 | 0.532 ± 0.005 (0.504–0.559) | 0.548 | 24.6% | **−0.090** (−0.120 to −0.060) |
 
 ![F1 and F2 when Gemini gets the least sure, random or most sure tweets, by share of tweets sent](part5b/routing.png)
 
-- **Random choice never caught up:** the random row is the mean of 2,000 random draws. The best of them reached an F1 of 0.609, still below our band.
+- **Random choice never caught up:** the random row is the mean of 2,000 random draws. The best of them reached an F1 of 0.609, still below our band. Its std is the average over the draws, and its interval also covers the choice of draw.
 - **Why it works:** our band sends Gemini 529 of BERTweet's errors, against 358 for a random choice. After counting the new errors Gemini adds, our band removes 145 errors and a random choice removes 51.
 - **Sending the most sure tweets makes things worse:** Gemini then adds 43 more errors than it fixes.
 
@@ -165,13 +167,13 @@ Inside the band, trusting Gemini alone gives the best F1. A model trained to com
 
 The band, and so the LLM cost, is the same in every row. Outside the band BERTweet always decides. Bold differences are significant.
 
-| Who decides inside the band | Precision | Recall | F1 | F2 | Error rate | F1 vs our rule | F2 vs our rule |
+| Who decides inside the band | Precision | Recall | F1 ± std (95% interval) | F2 | Error rate | F1 vs our rule | F2 vs our rule |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Gemini (our rule)** | 0.617 | 0.631 | **0.622** | 0.627 | **19.2%** | – | – |
-| Logistic regression on both outputs | 0.617 | 0.631 | **0.622** | 0.627 | **19.2%** | 0.000 | 0.000 |
-| Sarcastic if either says so | 0.537 | **0.701** | 0.606 | **0.659** | 22.9% | **−0.016** | **+0.032** |
-| Sarcastic only if both say so | **0.663** | 0.456 | 0.534 | 0.483 | 19.7% | **−0.088** | **−0.144** |
-| BERTweet (no LLM) | 0.539 | 0.526 | 0.529 | 0.526 | 23.4% | **−0.093** | **−0.101** |
+| **Gemini (our rule)** | 0.617 | 0.631 | **0.622 ± 0.022 (0.596–0.648)** | 0.627 | **19.2%** | – | – |
+| Logistic regression on both outputs | 0.617 | 0.631 | **0.622 ± 0.022 (0.596–0.648)** | 0.627 | **19.2%** | 0.000 | 0.000 |
+| Sarcastic if either says so | 0.537 | **0.701** | 0.606 ± 0.026 (0.580–0.630) | **0.659** | 22.9% | **−0.016** | **+0.032** |
+| Sarcastic only if both say so | **0.663** | 0.456 | 0.534 ± 0.032 (0.506–0.568) | 0.483 | 19.7% | **−0.088** | **−0.144** |
+| BERTweet (no LLM) | 0.539 | 0.526 | 0.529 ± 0.017 (0.500–0.558) | 0.526 | 23.4% | **−0.093** | **−0.101** |
 
 - **Why Gemini wins:** the two disagree on 537 tweets in the band. When only Gemini says sarcastic, 53% of the tweets are sarcastic. When only BERTweet says so, 24% are, about the same as in the whole training set (25%).
 - **What the logistic regression found:** it would overrule a "no" from Gemini only if BERTweet's probability were above about 0.96, which is already outside the band.
@@ -183,14 +185,14 @@ The logistic regression takes BERTweet's probability and Gemini's answer as inpu
 
 We use BERTweet (`vinai/bertweet-base`) as the BERT and Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) as the LLM.
 
-| Candidate | Precision | Recall | F1 (± std) | PR-AUC |
+| Candidate | Precision | Recall | F1 ± std (95% interval) | PR-AUC |
 | --- | --- | --- | --- | --- |
-| **BERTweet** | 0.539 | 0.526 | **0.529 ± 0.017** | **0.576** |
-| Sentiment RoBERTa | 0.511 | **0.544** | 0.525 ± 0.036 | 0.567 |
-| Irony RoBERTa | 0.531 | 0.503 | 0.513 ± 0.034 | 0.560 |
-| Twitter-RoBERTa | **0.550** | 0.464 | 0.500 ± 0.054 | 0.546 |
-| DeBERTa-v3 | 0.537 | 0.448 | 0.474 ± 0.060 | 0.551 |
-| BERT-base | 0.391 | 0.461 | 0.422 ± 0.022 | 0.434 |
+| **BERTweet** | 0.539 | 0.526 | **0.529 ± 0.017 (0.500–0.558)** | **0.576** |
+| Sentiment RoBERTa | 0.511 | **0.544** | 0.525 ± 0.036 (0.497–0.554) | 0.567 |
+| Irony RoBERTa | 0.531 | 0.503 | 0.513 ± 0.034 (0.485–0.542) | 0.560 |
+| Twitter-RoBERTa | **0.550** | 0.464 | 0.500 ± 0.054 (0.472–0.533) | 0.546 |
+| DeBERTa-v3 | 0.537 | 0.448 | 0.474 ± 0.060 (0.451–0.508) | 0.551 |
+| BERT-base | 0.391 | 0.461 | 0.422 ± 0.022 (0.395–0.449) | 0.434 |
 
 **Why BERTweet:**
 
@@ -209,19 +211,19 @@ On the training folds, wide bands match the LLM's F1 with fewer calls, and searc
 
 ### Fixed bands
 
-| Band | Sent to the LLM | Recall | F1 | F2 | F1 difference from the LLM (95% interval) |
+| Band | Sent to the LLM | Recall | F1 ± std (95% interval) | F2 | F1 difference from the LLM (95% interval) |
 | --- | --- | --- | --- | --- | --- |
-| Gemini alone | 100% | 0.699 | 0.635 | 0.672 | – |
-| BERTweet alone | 0% | 0.526 | 0.529 | 0.526 | −0.106 (−0.137 to −0.072) |
-| 0.4–0.6 | 5% | 0.536 | 0.542 | 0.538 | −0.093 (−0.124 to −0.062) |
-| 0.3–0.7 | 10% | 0.542 | 0.552 | 0.545 | −0.083 (−0.114 to −0.052) |
-| 0.2–0.8 | 16% | 0.557 | 0.568 | 0.561 | −0.067 (−0.096 to −0.039) |
-| 0.1–0.9 | 27% | 0.585 | 0.595 | 0.588 | −0.040 (−0.064 to −0.016) |
-| **0.05–0.95** | 44% | 0.631 | 0.622 | 0.627 | −0.013 (−0.033 to +0.008) |
-| 0.5–0.6 | 2% | 0.513 | 0.529 | 0.519 | −0.106 (−0.137 to −0.072) |
-| 0.5–0.7 | 4% | 0.496 | 0.526 | 0.507 | −0.109 (−0.139 to −0.074) |
-| 0.5–0.8 | 7% | 0.482 | 0.524 | 0.497 | −0.111 (−0.141 to −0.076) |
-| 0.5–0.9 | 10% | 0.467 | 0.530 | 0.489 | −0.105 (−0.133 to −0.071) |
+| Gemini alone | 100% | 0.699 | 0.635 ± 0.031 (0.609–0.659) | 0.672 | – |
+| BERTweet alone | 0% | 0.526 | 0.529 ± 0.017 (0.500–0.558) | 0.526 | −0.106 (−0.137 to −0.072) |
+| 0.4–0.6 | 5% | 0.536 | 0.542 ± 0.006 (0.512–0.570) | 0.538 | −0.093 (−0.124 to −0.062) |
+| 0.3–0.7 | 10% | 0.542 | 0.552 ± 0.014 (0.523–0.581) | 0.545 | −0.083 (−0.114 to −0.052) |
+| 0.2–0.8 | 16% | 0.557 | 0.568 ± 0.021 (0.540–0.597) | 0.561 | −0.067 (−0.096 to −0.039) |
+| 0.1–0.9 | 27% | 0.585 | 0.595 ± 0.020 (0.567–0.621) | 0.588 | −0.040 (−0.064 to −0.016) |
+| **0.05–0.95** | 44% | 0.631 | 0.622 ± 0.022 (0.596–0.648) | 0.627 | −0.013 (−0.033 to +0.008) |
+| 0.5–0.6 | 2% | 0.513 | 0.529 ± 0.015 (0.500–0.559) | 0.519 | −0.106 (−0.137 to −0.072) |
+| 0.5–0.7 | 4% | 0.496 | 0.526 ± 0.024 (0.497–0.557) | 0.507 | −0.109 (−0.139 to −0.074) |
+| 0.5–0.8 | 7% | 0.482 | 0.524 ± 0.025 (0.495–0.555) | 0.497 | −0.111 (−0.141 to −0.076) |
+| 0.5–0.9 | 10% | 0.467 | 0.530 ± 0.028 (0.500–0.563) | 0.489 | −0.105 (−0.133 to −0.071) |
 
 - **Bands around 0.5:** every step wider improves recall, F1 and F2. Only 0.05–0.95 is not significantly below the LLM alone on F1; it is still below on F2 (−0.045, −0.068 to −0.020).
 - **Bands starting at 0.5:** F1 stays at BERTweet's level and recall falls. Gemini only checks tweets BERTweet already called sarcastic, so it removes false alarms (precision rises from 0.539 to 0.629) but cannot recover missed sarcasm.
@@ -230,10 +232,10 @@ On the training folds, wide bands match the LLM's F1 with fewer calls, and searc
 
 We tried all 253 pairs from 23 values of lo and hi. The best pair on four folds was scored on the fifth, so the results below are not inflated by the search.
 
-| Searched for | Bands chosen | Sent to the LLM | Recall | F1 | F2 | Difference from the LLM (95% interval) |
+| Searched for | Bands chosen | Sent to the LLM | Recall | F1 ± std (95% interval) | F2 | Difference from the LLM (95% interval) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Best F1 | 0.02–0.95 in four folds, 0–0.95 in one | 85% | 0.734 | **0.639** | 0.692 | F1 +0.004 (−0.008 to +0.015), F2 +0.020 (+0.008 to +0.035) |
-| Best F2 | 0–0.5 in all five folds | 75% | **0.814** | 0.624 | **0.726** | F1 −0.011 (−0.027 to +0.005), F2 +0.054 (+0.036 to +0.073) |
+| Best F1 | 0.02–0.95 in four folds, 0–0.95 in one | 85% | 0.734 | **0.639 ± 0.027 (0.614–0.663)** | 0.692 | F1 +0.004 (−0.008 to +0.015), F2 +0.020 (+0.008 to +0.035) |
+| Best F2 | 0–0.5 in all five folds | 75% | **0.814** | 0.624 ± 0.036 (0.600–0.645) | **0.726** | F1 −0.011 (−0.027 to +0.005), F2 +0.054 (+0.036 to +0.073) |
 
 ![F1, F2 and share of tweets sent to Gemini for every pair of lo and hi](part7/band_grid.png)
 
@@ -264,12 +266,12 @@ With BERTweet deciding the tweets it is sure about, **we can reduce LLM time and
 
 ![F1 and F2 of BERT + LLM by share of LLM time saved, compared with the LLM alone and BERT alone](part8/savings.png)
 
-| Goal | Band | Time saved | Tokens saved | F1 | F1 difference (95% interval) | F2 difference (95% interval) |
+| Goal | Band | Time saved | Tokens saved | F1 ± std (95% interval) | F1 difference (95% interval) | F2 difference (95% interval) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Save the most without a significant F1 loss | 0.06–0.94 | 61% | 62% | 0.617 | −0.018 (−0.040 to +0.004) | −0.055 (−0.078 to −0.029) |
-| **Main setting** | 0.05–0.95 | **56%** | **56%** | 0.622 | −0.013 (−0.033 to +0.008) | −0.045 (−0.068 to −0.020) |
-| Stay close to the LLM's F1 | 0.04–0.96 | 48% | 49% | 0.630 | −0.005 (−0.024 to +0.013) | −0.030 (−0.052 to −0.008) |
-| Beat the LLM on F2 | 0.02–0.95 | 15% | 15% | 0.639 | +0.004 (−0.008 to +0.015) | **+0.020 (+0.008 to +0.035)** |
+| Save the most without a significant F1 loss | 0.06–0.94 | 61% | 62% | 0.617 ± 0.023 (0.590–0.643) | −0.018 (−0.040 to +0.004) | −0.055 (−0.078 to −0.029) |
+| **Main setting** | 0.05–0.95 | **56%** | **56%** | 0.622 ± 0.022 (0.596–0.648) | −0.013 (−0.033 to +0.008) | −0.045 (−0.068 to −0.020) |
+| Stay close to the LLM's F1 | 0.04–0.96 | 48% | 49% | 0.630 ± 0.029 (0.603–0.655) | −0.005 (−0.024 to +0.013) | −0.030 (−0.052 to −0.008) |
+| Beat the LLM on F2 | 0.02–0.95 | 15% | 15% | 0.639 ± 0.027 (0.614–0.663) | +0.004 (−0.008 to +0.015) | **+0.020 (+0.008 to +0.035)** |
 
 - **Where BERT + LLM wins in training:** the same F1 level for about half the LLM cost, or a significantly better F2 for 15% less. The band chosen for F2 in part 7 (0–0.5) gains more F2 (+0.054) with 25% fewer calls.
 - **Where it does not:** it never beats the LLM significantly on F1, and the settings that save about half lose F2. "Not significant" also does not prove the F1 scores are equal: the main setting could be up to 0.033 lower.
@@ -277,21 +279,39 @@ With BERTweet deciding the tweets it is sure about, **we can reduce LLM time and
 
 Bands are chosen on four folds and scored on the fifth; the band shown is the one most folds chose. Tokens are estimated from tweet length, because the first calls were not logged.
 
+### How certain are these F1 scores?
+
+Each F1 is known to within about 0.03. The intervals of BERT + LLM and Gemini alone overlap, while both lie above BERTweet's.
+
+| System | F1, mean ± std over 5 folds | 95% bootstrap interval |
+| --- | --- | --- |
+| BERTweet alone | 0.529 ± 0.017 | 0.500–0.558 |
+| Gemini alone | 0.635 ± 0.031 | 0.609–0.659 |
+| **BERT + LLM, main setting** | 0.622 ± 0.022 | 0.596–0.648 |
+
+- **Std and interval are different things:** the std shows how much F1 varies from fold to fold. The interval shows how far F1 could move with a different sample of tweets. It comes from resampling the 3,467 tweets 2,000 times.
+- **Gemini is not trained on our data:** its folds differ only in their tweets. BERTweet is also retrained for every fold, and so is the BERTweet part of BERT + LLM.
+- **What the interval leaves out:** retraining BERTweet, and Gemini answering differently if asked again. We asked it once per tweet.
+
+To compare BERT + LLM with Gemini alone, use the interval of their difference in the first table of this part, not whether these intervals overlap.
+
 ## 9. Results on the test set
 
 The savings from part 8 hold on the test set, but the F1 and F2 results do not. With every band, BERT + LLM is significantly below Gemini alone on both scores.
 
 ![F1 and F2 difference between BERT + LLM and Gemini alone for five bands, on the training folds and on the test set](part9/test_vs_train.png)
 
-| System | Sent to the LLM | Precision | Recall | F1 | F2 | Error rate |
+| System | Sent to the LLM | Precision | Recall | F1 (95% interval) | F2 | Error rate |
 | --- | --- | --- | --- | --- | --- | --- |
-| Gemini alone | 100% | 0.388 | 0.910 | **0.544** | **0.717** | 21.8% |
-| BERTweet alone | 0% | 0.336 | 0.580 | 0.426 | 0.507 | 22.4% |
-| Band 0.06–0.94 | 34% | 0.395 | 0.665 | 0.495 | 0.585 | 19.4% |
-| **Band 0.05–0.95 (main)** | 38% | **0.401** | 0.685 | 0.506 | 0.600 | **19.1%** |
-| Band 0.04–0.96 | 44% | 0.396 | 0.695 | 0.505 | 0.604 | 19.5% |
-| Band 0.02–0.95 | 61% | 0.371 | 0.795 | 0.506 | 0.647 | 22.1% |
-| Band 0–0.5 | 75% | 0.313 | **0.930** | 0.469 | 0.667 | 30.1% |
+| Gemini alone | 100% | 0.388 | 0.910 | **0.544 (0.498–0.588)** | **0.717** | 21.8% |
+| BERTweet alone | 0% | 0.336 | 0.580 | 0.426 (0.373–0.478) | 0.507 | 22.4% |
+| Band 0.06–0.94 | 34% | 0.395 | 0.665 | 0.495 (0.443–0.548) | 0.585 | 19.4% |
+| **Band 0.05–0.95 (main)** | 38% | **0.401** | 0.685 | 0.506 (0.453–0.559) | 0.600 | **19.1%** |
+| Band 0.04–0.96 | 44% | 0.396 | 0.695 | 0.505 (0.452–0.557) | 0.604 | 19.5% |
+| Band 0.02–0.95 | 61% | 0.371 | 0.795 | 0.506 (0.458–0.554) | 0.647 | 22.1% |
+| Band 0–0.5 | 75% | 0.313 | **0.930** | 0.469 (0.425–0.511) | 0.667 | 30.1% |
+
+The test set is scored once, without folds, so F1 has a bootstrap interval but no std.
 
 ### Same result as part 8?
 
@@ -355,10 +375,10 @@ Cues change BERTweet's answers strongly and Gemini's little. The training folds 
 
 **Ablation: removing the cues.** To check how much BERTweet leans on these cues, we deleted every "?" and the interjections oh, wow, ah, aw, haha, yay, yeah, lol, lmao, omg and ugh. This changes 15% of the training tweets (37% of them sarcastic, against 23% of the others) and 172 test tweets.
 
-| Test | Tweets with a cue: sincere ones flagged | Sarcastic ones found | F1 on these tweets |
+| Test | Tweets with a cue: sincere ones flagged | Sarcastic ones found | F1 on these tweets (95% interval) |
 | --- | --- | --- | --- |
-| Trained and tested on the full text | 54 of 131 | 32 of 41 | 0.50 |
-| Trained on the full text, cues removed at test time | 35 of 131 | 31 of 41 | 0.58 |
+| Trained and tested on the full text | 54 of 131 | 32 of 41 | 0.50 (0.39–0.60) |
+| Trained on the full text, cues removed at test time | 35 of 131 | 31 of 41 | 0.58 (0.46–0.68) |
 
 Removing the cues fixes 23 answers and breaks 5 (p < 0.001). Almost all of the change is fewer false alarms: BERTweet uses the cues mainly to call sincere tweets sarcastic, and hardly needs them to find real sarcasm. Retraining BERTweet without the cues does not lower its F1 on the training folds (0.530 against 0.534), so the cues are not what it learns sarcasm from. One caveat: training is not exactly repeatable on the GPU even with a fixed seed. Two runs of the same setup gave test F1 0.426 and 0.447, so differences of that size between separate runs mean little. The table compares answers of one model on the same tweets, so it is not affected.
 

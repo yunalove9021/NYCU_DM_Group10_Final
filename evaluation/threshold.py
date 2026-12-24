@@ -15,9 +15,10 @@ def main():
         t = np.zeros(len(p))
         for tr, va in d.split:
             t[va] = best_threshold(d.y[tr], p[tr])
-        a, b = d.per_fold((p > .5).astype(int), p), d.per_fold((p >= t).astype(int), p)
-        rows += [{"model": NAMES[m], "threshold": "0.5", **a.mean()},
-                 {"model": NAMES[m], "threshold": f"tuned {t.min():.2f}-{t.max():.2f}", **b.mean()}]
+        half, tuned = (p > .5).astype(int), (p >= t).astype(int)
+        a, b = d.per_fold(half, p), d.per_fold(tuned, p)
+        rows += [{"model": NAMES[m], "threshold": "0.5", **d.full(half, p)},
+                 {"model": NAMES[m], "threshold": f"tuned {t.min():.2f}-{t.max():.2f}", **d.full(tuned, p)}]
         test = {"model": NAMES[m]}
         for k in ("precision", "recall", "f1", "f2", "error_rate"):
             test[f"{k}_change"], test[f"{k}_p"] = (b[k] - a[k]).mean(), ttest_rel(b[k], a[k]).pvalue

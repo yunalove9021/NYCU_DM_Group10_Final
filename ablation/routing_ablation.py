@@ -51,6 +51,11 @@ def main():
     for name, q in runs.items():
         s = scores(d, q)
         r = {"routing": name, "share_to_llm": band.mean(), **{k: v.mean() for k, v in s.items()}}
+        if name == "random":  # std: mean over the draws; interval: every bootstrap sample gets its own draw
+            r["f1_std"] = np.mean([d.per_fold(x).f1.std() for x in q])
+            r["f1_ci_lo"], r["f1_ci_hi"] = np.quantile(fast(d, q, weight)["f1"], [.025, .975])
+        else:
+            r |= {k: v for k, v in d.full(q[0]).items() if k in ("f1_std", "f1_ci_lo", "f1_ci_hi")}
         if name != "least sure (our band)":
             for k in ("f1", "f2"):  # random: every bootstrap sample also gets its own draw
                 diff = fast(d, np.broadcast_to(q, (BOOT, N)), weight)[k] - fast(d, np.broadcast_to(ours, (BOOT, N)), weight)[k]

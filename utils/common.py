@@ -63,6 +63,11 @@ class Part:
     def per_fold(self, pred, score=None):
         return pd.DataFrame([metrics(self.y[v], pred[v], None if score is None else score[v]) for _, v in self.split])
 
+    def full(self, pred, score=None):
+        """folds() plus, for F1 and F2, the std between the folds and the 95% interval of boot_ci."""
+        f = self.per_fold(pred, score)
+        return {**f.mean(), "f1_std": f.f1.std(), "f2_std": f.f2.std(), **boot_ci(self.y, pred)}
+
     def table(self, rows, name, show=True):
         d = pd.DataFrame(rows)
         d.round(4).to_csv(self.out / f"{name}.csv", index=False)
@@ -135,6 +140,11 @@ def boot_diff(y, a, b, metric="f1"):
         q = q[i]
         return (1 + beta2) * (yb & q).sum(1) / (beta2 * yb.sum(1) + q.sum(1))
     return np.quantile(f(a) - f(b), [.025, .975])
+
+
+def boot_ci(y, pred):
+    """95% bootstrap interval of F1 and F2 over tweets. "Always not sarcastic" scores 0, so the difference is the score."""
+    return {f"{k}_ci_{e}": v for k in ("f1", "f2") for e, v in zip(("lo", "hi"), boot_diff(y, pred, np.zeros_like(pred), k))}
 
 
 def style():

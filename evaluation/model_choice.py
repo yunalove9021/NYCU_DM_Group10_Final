@@ -2,7 +2,7 @@
 from scipy.stats import ttest_rel
 from statsmodels.stats.multitest import multipletests
 
-from utils.common import NAMES, Part
+from utils.common import NAMES, Part, boot_ci
 
 
 def main():
@@ -10,7 +10,8 @@ def main():
     f = {m: d.per_fold((d.probs[m] > .5).astype(int).to_numpy(), d.probs[m].to_numpy()) for m in NAMES}
     rows = []
     for m, v in sorted(f.items(), key=lambda x: -x[1].f1.mean()):
-        r = {"model": NAMES[m], **v.mean(), "f1_std": v.f1.std(), "pr_auc_std": v.pr_auc.std()}
+        r = {"model": NAMES[m], **v.mean(), "f1_std": v.f1.std(), "pr_auc_std": v.pr_auc.std(),
+             **boot_ci(d.y, (d.probs[m] > .5).astype(int).to_numpy())}
         if m != d.base:
             r |= {f"{k}_p": ttest_rel(f[d.base][k], v[k]).pvalue for k in ("f1", "pr_auc")}
         rows.append(r)

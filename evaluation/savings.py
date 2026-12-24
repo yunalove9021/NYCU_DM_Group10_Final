@@ -8,8 +8,8 @@ are estimated from its length, with a line fitted to all logged calls (train and
 import numpy as np
 import pandas as pd
 
-from utils.common import (BERT_C, LLM_C, MIX_C, MUTED, Part, boot_diff, centred_band, clean, held_out, plt, search_band, style,
-                    title)
+from utils.common import (BAND, BERT_C, LLM, LLM_C, MIX_C, MUTED, NAMES, Part, boot_diff, centred_band, clean, combine, held_out,
+                          plt, search_band, style, title)
 
 BUDGETS = [.05, .1, .2, .25, .3, .4, .5, .6, .7, .75, .8, .9]
 
@@ -41,7 +41,7 @@ def main():
             r = {"band": kind, "budget": b, "lo": "/".join(f"{x[0]:g}" for x in bands),
                  "hi": "/".join(f"{x[1]:g}" for x in bands), "share_to_llm": s,
                  "time_saved": 1 - (s * llm_ms + bert_ms) / llm_ms,
-                 "tokens_saved": 1 - tok[sent].sum() / tok.sum(), **d.folds(pred)}
+                 "tokens_saved": 1 - tok[sent].sum() / tok.sum(), **d.full(pred)}
             for k in ("f1", "f2"):
                 r[f"{k}_diff"] = r[k] - solo[k]
                 r[f"{k}_lo95"], r[f"{k}_hi95"] = boot_diff(d.y, pred, d.solo, k)
@@ -49,6 +49,9 @@ def main():
     s = d.table(rows, "savings")
     d.table([{"bert_ms_per_tweet": bert_ms, "llm_ms_per_call": llm_ms, "llm_times_slower": llm_ms / bert_ms,
               **fit}], "speed")
+    d.table([{"system": name, **d.full(pred)} for name, pred in (
+        (f"{NAMES[d.base]} alone", (d.p > .5).astype(int)), (f"{LLM} alone", d.solo), ("BERT + LLM", combine(d.p, d.llm, *BAND)))],
+        "f1_intervals")
 
     style()
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))

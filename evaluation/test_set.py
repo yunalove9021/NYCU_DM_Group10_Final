@@ -6,7 +6,7 @@ The bands in SETTINGS were fixed on train before the test set was scored; nothin
 import numpy as np
 import pandas as pd
 
-from utils.common import LLM, LLM_C, MIX_C, NAMES, Part, alone, boot_diff, centred_band, clean, combine, held_out, in_band, metrics, plt, search_band, style, title
+from utils.common import LLM, LLM_C, MIX_C, NAMES, Part, alone, boot_ci, boot_diff, centred_band, clean, combine, held_out, in_band, metrics, plt, search_band, style, title
 from evaluation.savings import tokens
 
 # goal -> (band, how part 8 chose it on the other 4 folds: kind, largest share to the LLM, metric)
@@ -37,17 +37,17 @@ def main():
     probs = pd.read_csv(probs, index_col="Id")
     assert test.index.equals(calls.index) and test.index.equals(probs.index)
     y, p, llm = test.sarcastic.to_numpy(), probs[d.base].to_numpy(), calls.llm.to_numpy(float)
-    solo, score = alone(llm), lambda q: metrics(y, q)
+    solo, score = alone(llm), lambda q, s=None: {**metrics(y, q, s), **boot_ci(y, q)}
     t = pd.read_csv(d.inputs / "bert_inference_time.csv").set_index("model").ms_per_tweet
     bert_ms = t[[m for m in t.index if m.endswith(d.base)][0]]
     tok, used = tokens(d)[0], calls[["prompt_tokens", "output_tokens", "thinking_tokens"]].sum(axis=1).to_numpy()
 
     rows, both = [{"system": f"{LLM} alone", "share_to_llm": 1, **score(solo)},
-                  {"system": f"{NAMES[d.base]} alone", "share_to_llm": 0, **metrics(y, (p > .5).astype(int), p)}], []
+                  {"system": f"{NAMES[d.base]} alone", "share_to_llm": 0, **score((p > .5).astype(int), p)}], []
     for goal, (band, (kind, budget, metric)) in SETTINGS.items():
         pred, sent, _ = held_out(d, lambda tr: centred_band(d.p[tr], budget) if kind == "centred"
                                  else search_band(d.y[tr], d.p[tr], d.llm[tr], budget, metric))  # = part 8's numbers
-        train = compare(d.y, pred, d.solo, sent, tok, bert_ms, 1000 * d.calls.seconds.mean(), d.folds)
+        train = compare(d.y, pred, d.solo, sent, tok, bert_ms, 1000 * d.calls.seconds.mean(), d.full)
         r = compare(y, combine(p, llm, *band), solo, in_band(p, *band), used, bert_ms, 1000 * calls.seconds.mean(), score)
         rows.append({"system": f"BERT + LLM, {band[0]}-{band[1]}", **r})
         both += [{"goal": goal, "band": f"{band[0]}-{band[1]}", "data": n, **x} for n, x in (("train", train), ("test", r))]

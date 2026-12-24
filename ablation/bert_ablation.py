@@ -30,7 +30,7 @@ def main():
     ref, rows = combine(P[d.base], d.llm, *BAND), []
     for m, (pred, share) in {**{m: (combine(p, d.llm, *BAND), in_band(p, *BAND).mean()) for m, p in P.items()},
                              "no BERT": (d.solo, 1)}.items():
-        r = {"model": NAMES.get(m, "no BERT (LLM alone)"), "share_to_llm": share, **d.folds(pred)}
+        r = {"model": NAMES.get(m, "no BERT (LLM alone)"), "share_to_llm": share, **d.full(pred)}
         for name, other in (("base", ref), ("llm", d.solo)):
             for k in ("f1", "f2"):
                 r[f"{k}_vs_{name}"] = r[k] - d.folds(other)[k]
@@ -44,7 +44,7 @@ def main():
         ref = run(P[d.base])[0]
         for m, p in P.items():
             pred, sent = run(p)
-            r = {"setting": name, "model": NAMES[m], "share_to_llm": sent.mean(), **d.folds(pred),
+            r = {"setting": name, "model": NAMES[m], "share_to_llm": sent.mean(), **d.full(pred),
                  "f1_bert_alone": d.folds((p > .5).astype(int)).f1}
             if m != d.base:
                 r["f1_vs_base"] = r["f1"] - d.folds(ref).f1

@@ -12,7 +12,7 @@ def main():
     solo = d.folds(d.solo)
 
     def row(group, name, pred, sent):
-        r = {"group": group, "band": name, "share_to_llm": sent, **d.folds(pred)}
+        r = {"group": group, "band": name, "share_to_llm": sent, **d.full(pred)}
         for k in ("f1", "f2"):
             r[f"{k}_diff"] = r[k] - solo[k]
             r[f"{k}_lo95"], r[f"{k}_hi95"] = boot_diff(d.y, pred, d.solo, k)

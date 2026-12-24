@@ -27,7 +27,7 @@ def main():
     ours, rows = combine(d.p, d.llm, *BAND), []
     for name, q in rules.items():
         pred = np.where(band, q, bert)
-        r = {"decides": name, **d.folds(pred), "band_error_rate": metrics(d.y[band], q[band])["error_rate"],
+        r = {"decides": name, **d.full(pred), "band_error_rate": metrics(d.y[band], q[band])["error_rate"],
              "band_f1": metrics(d.y[band], q[band])["f1"], "answers_changed": (pred != ours).sum()}
         for other, o in (("ours", ours), ("llm_alone", d.solo)):
             for k in ("f1", "f2"):

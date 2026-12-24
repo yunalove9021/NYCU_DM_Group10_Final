@@ -21,8 +21,7 @@ def main():
         systems["Jev alone"] = ((j > .5).astype(int).to_numpy(), j.to_numpy())
     rows = []
     for name, (pred, prob) in systems.items():
-        f = d.per_fold(pred, pred if prob is None else prob)  # yes/no systems: PR-AUC of one operating point
-        rows.append({"system": name, **f.mean(), "f1_std": f.f1.std(),
+        rows.append({"system": name, **d.full(pred, pred if prob is None else prob),  # yes/no systems: PR-AUC of one operating point
                      "pr_auc_from": "yes/no" if prob is None else "probability"})
     d.table(rows, "single_models")
 

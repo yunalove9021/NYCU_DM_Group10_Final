@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.stats import binomtest, fisher_exact
 from sklearn.metrics import f1_score
 
-from utils.common import BAND, CUE, Part, alone, combine
+from utils.common import BAND, CUE, Part, alone, boot_ci, combine
 
 # Ids quoted in the report, picked by reading all_cases.csv
 QUOTED = [738, 723, 1138, 1271, 1184, 1199, 802, 1130, 61, 328, 1117, 1298, 478, 1281, 1317]
@@ -76,6 +76,7 @@ def main():
     fixed, broke = int((~was & now).sum()), int((was & ~now).sum())
     d.table([{"text": n, "cue_tweets": m.sum(), "sincere": (m & sincere).sum(), "sincere_flagged": (q & m & sincere).sum(),
               "sarcastic": (m & ~sincere).sum(), "sarcastic_found": (q & m & ~sincere).sum(), "f1": f1_score(y[m], q[m]),
+              **boot_ci(y[m].to_numpy(), q[m].to_numpy().astype(int)),
               "fixed": fixed, "broken": broke, "p": binomtest(fixed, fixed + broke).pvalue}
              for n, q in (("full text", c.prob), ("cues removed", c.prob_nocue))], "cue_removal")
     cue, ctx = k["obvious cue (either of the two)"], k["needs context (either of the two)"]
