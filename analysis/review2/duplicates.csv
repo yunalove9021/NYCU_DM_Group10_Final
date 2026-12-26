@@ -1,0 +1,10 @@
+sample,model,n,f1_mean,f1_sd
+original,BERTweet,3467,0.5287252460,0.0170538090
+original,Gemini,3467,0.6349577538,0.0309310798
+original,cascade,3467,0.6222548631,0.0221604312
+exclude_cross_fold,BERTweet,3449,0.5319090938,0.0152535002
+exclude_cross_fold,Gemini,3449,0.6374809273,0.0310036829
+exclude_cross_fold,cascade,3449,0.6243808322,0.0232080429
+exclude_all_repeats,BERTweet,3447,0.5322366644,0.0147909950
+exclude_all_repeats,Gemini,3447,0.6374519439,0.0309905285
+exclude_all_repeats,cascade,3447,0.6243259531,0.0231752754

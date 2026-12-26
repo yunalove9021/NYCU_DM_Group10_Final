@@ -1,0 +1,3 @@
+ranking,additional_calls,total_calls,recovered,new_false_alarms,f1_mean,f1_sd
+bertweet-base,208,1733,14,30,0.6228910355,0.0240340873
+twitter-roberta-base-sentiment-latest,208,1733,26,24,0.6338831862,0.0262342584
